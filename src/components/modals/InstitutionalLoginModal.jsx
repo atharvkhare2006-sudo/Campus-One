@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Shield,
@@ -96,8 +97,8 @@ export default function InstitutionalLoginModal({ isOpen: propIsOpen, onClose: p
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-fadeIn">
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
       <div className="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col animate-scaleIn">
         {/* Header */}
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
@@ -323,6 +324,7 @@ export default function InstitutionalLoginModal({ isOpen: propIsOpen, onClose: p
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

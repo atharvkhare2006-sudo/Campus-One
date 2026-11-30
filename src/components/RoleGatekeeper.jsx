@@ -68,7 +68,7 @@ export default function RoleGatekeeper({ role, roleTitle, children }) {
   const meta = roleMeta[role] || roleMeta.college_admin;
 
   return (
-    <div className="min-h-[65vh] flex items-center justify-center py-10 px-4 animate-fadeIn">
+    <div className="min-h-[72vh] flex items-center justify-center py-10 px-4 animate-fadeIn">
       <div className="max-w-lg w-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         {/* Top Restricted Header */}
         <div className="px-6 py-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
