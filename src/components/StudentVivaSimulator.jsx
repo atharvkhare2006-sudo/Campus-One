@@ -30,6 +30,13 @@ export default function StudentVivaSimulator() {
           hint: 'Think about determinant requirements: in BCNF, every determinant must be a candidate key, while 3NF permits prime attributes on the right-hand side.',
           sampleAnswer: 'In 3NF, for every functional dependency X -> Y, either X is a super key or Y is a prime attribute. BCNF is stricter: X must strictly be a super key. BCNF eliminates anomalies where overlapping candidate keys exist.',
           modelAnswer: 'BCNF (Boyce-Codd Normal Form) is stricter than 3NF. While 3NF permits functional dependency X -> A if A is a prime attribute (part of any candidate key), BCNF strictly mandates that for every non-trivial functional dependency X -> A, X must be a super key. Thus, BCNF eliminates redundancy arising from overlapping candidate keys.',
+          keyConcepts: [
+            { label: '3NF / Prime Attribute', terms: ['3nf', 'third normal', 'prime'] },
+            { label: 'BCNF Stricter Rule', terms: ['bcnf', 'boyce', 'stricter'] },
+            { label: 'Super Key / Determinant', terms: ['super key', 'superkey', 'determinant'] },
+            { label: 'Functional Dependency', terms: ['functional', 'dependency', 'x ->', 'x->'] },
+            { label: 'Overlapping Candidate Keys', terms: ['overlapping', 'candidate key', 'anomaly', 'anomalies', 'redundancy'] }
+          ],
           idealScore: 9.5
         },
         {
@@ -37,6 +44,13 @@ export default function StudentVivaSimulator() {
           hint: 'Before dirty pages in memory are written to disk data files, the log record containing the changes must be flushed to non-volatile disk.',
           sampleAnswer: 'Write-Ahead Logging ensures that log records representing changes are written to permanent disk storage before the actual dirty database data pages are written. This guarantees durability and crash recovery.',
           modelAnswer: 'Write-Ahead Logging (WAL) is the fundamental protocol guaranteeing ACID Durability and Atomicity. It mandates that any modification to a database page is first recorded in non-volatile log storage before the corresponding dirty page is flushed to disk. During system crash recovery, the DBMS uses the ARIES algorithm to REDO committed transactions and UNDO uncommitted transactions.',
+          keyConcepts: [
+            { label: 'Write-Ahead Log', terms: ['wal', 'write-ahead', 'write ahead', 'log record', 'logging'] },
+            { label: 'Log Flushed Before Data Page', terms: ['before', 'dirty', 'page', 'flush'] },
+            { label: 'Non-Volatile / Permanent Disk', terms: ['disk', 'permanent', 'non-volatile', 'storage'] },
+            { label: 'ACID Durability / Atomicity', terms: ['durability', 'durable', 'atomicity', 'acid'] },
+            { label: 'Crash Recovery / REDO-UNDO', terms: ['crash', 'recovery', 'redo', 'undo', 'aries'] }
+          ],
           idealScore: 9.8
         }
       ]
@@ -50,6 +64,12 @@ export default function StudentVivaSimulator() {
           hint: 'Each class with at least one virtual function gets a static vtable array of function pointers, and each instance has a hidden _vptr pointer to this table.',
           sampleAnswer: 'The compiler creates a vtable containing pointers to virtual functions for each class with virtual methods. Every object of that class contains a hidden vptr pointer that points to this table, enabling dynamic dispatch at runtime.',
           modelAnswer: 'In C++, runtime polymorphism is realized through vtables (virtual method tables) and vptrs (virtual pointers). When a class declares virtual functions, the compiler generates a static table of function pointers for that class. Each object instance is augmented with an implicit pointer (_vptr) pointing to its class’s vtable. When a virtual function is called through a base pointer, dereferencing the vptr yields the overriding derived class function at runtime.',
+          keyConcepts: [
+            { label: 'vtable (Function Pointer Table)', terms: ['vtable', 'virtual table', 'table', 'function pointer'] },
+            { label: 'vptr (Hidden Object Pointer)', terms: ['vptr', '_vptr', 'virtual pointer', 'hidden'] },
+            { label: 'Virtual Functions', terms: ['virtual', 'override', 'derived', 'base'] },
+            { label: 'Runtime / Dynamic Dispatch', terms: ['runtime', 'run-time', 'dynamic', 'dispatch', 'polymorphism'] }
+          ],
           idealScore: 9.6
         }
       ]
@@ -71,6 +91,7 @@ export default function StudentVivaSimulator() {
   const recognitionRef = useRef(null);
   const transcriptRef = useRef('');
   const callActiveRef = useRef(false);
+  const silenceTimerRef = useRef(null);
 
   const activeTopic = topics.find(t => t.id === selectedTopicId) || topics[0];
   const currentQuestion = activeTopic.questions[currentQIndex] || activeTopic.questions[0];
@@ -86,6 +107,10 @@ export default function StudentVivaSimulator() {
   }, []);
 
   const stopRecognition = () => {
+    if (silenceTimerRef.current) {
+      clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
     if (recognitionRef.current) {
       try { recognitionRef.current.stop(); } catch (_) {}
       recognitionRef.current = null;
@@ -129,6 +154,18 @@ export default function StudentVivaSimulator() {
         const combined = (finalText + interimText).trim();
         transcriptRef.current = combined;
         setLiveTranscript(combined);
+
+        // Auto-send after 1.8 seconds of silence once user has spoken
+        if (silenceTimerRef.current) {
+          clearTimeout(silenceTimerRef.current);
+        }
+        if (combined.length > 0) {
+          silenceTimerRef.current = setTimeout(() => {
+            if (callActiveRef.current && transcriptRef.current.trim()) {
+              submitSpokenOrTypedAnswer(transcriptRef.current);
+            }
+          }, 1800);
+        }
       };
 
       recognition.onerror = (event) => {
@@ -206,6 +243,51 @@ export default function StudentVivaSimulator() {
     showToast('Live Voice Viva ended.', 'info');
   };
 
+  const evaluateVivaAnswer = (answerText, question) => {
+    const normalized = answerText.toLowerCase();
+    const wordCount = answerText.trim().split(/\s+/).filter(Boolean).length;
+    const concepts = question.keyConcepts || [];
+
+    const matched = [];
+    const missing = [];
+
+    concepts.forEach((c) => {
+      const hit = c.terms.some((term) => normalized.includes(term));
+      if (hit) matched.push(c.label);
+      else missing.push(c.label);
+    });
+
+    const conceptRatio = concepts.length > 0 ? matched.length / concepts.length : 0;
+    const depthBonus = wordCount >= 18 ? 1 : wordCount >= 8 ? 0.5 : 0;
+    const rawScore = conceptRatio === 0
+      ? Math.min(2.0, wordCount >= 5 ? 1.5 : 0.5)
+      : Math.min(question.idealScore || 9.5, Number((conceptRatio * 8.5 + depthBonus).toFixed(1)));
+
+    const accuracyPct = Math.round(
+      conceptRatio === 0 ? Math.min(12, wordCount * 2) : Math.min(98, conceptRatio * 88 + (wordCount >= 15 ? 10 : 0))
+    );
+
+    let feedback = '';
+    if (matched.length === 0) {
+      feedback = `Off-topic or incomplete answer. You did not mention key concepts for this question (expected: ${missing.slice(0, 3).join(', ')}). Model answer: ${question.modelAnswer}`;
+    } else if (conceptRatio < 0.6) {
+      feedback = `Partially correct. You covered ${matched.join(', ')}, but missed ${missing.join(', ')}.`;
+    } else if (missing.length > 0) {
+      feedback = `Strong answer! Covered ${matched.join(', ')}. To get full marks, also mention ${missing.join(', ')}.`;
+    } else {
+      feedback = `Excellent conceptual articulation! You accurately covered all key concepts (${matched.join(', ')}).`;
+    }
+
+    return {
+      score: rawScore,
+      accuracy: `${accuracyPct}% Technical Accuracy`,
+      matched,
+      missing,
+      feedback,
+      modelAnswer: question.modelAnswer
+    };
+  };
+
   const submitSpokenOrTypedAnswer = (answerText) => {
     const clean = (answerText || '').trim();
     if (!clean) {
@@ -220,13 +302,7 @@ export default function StudentVivaSimulator() {
     setCallState('evaluating');
 
     setTimeout(() => {
-      const result = {
-        score: currentQuestion.idealScore,
-        accuracy: '96% Technical Accuracy',
-        feedback: 'Superb conceptual articulation! You accurately covered the core theoretical definition, practical implications, and industry terminology.',
-        examinerNote: 'Examiner Verdict: Distinction-tier response.',
-        modelAnswer: currentQuestion.modelAnswer
-      };
+      const result = evaluateVivaAnswer(clean, currentQuestion);
       setEvaluation(result);
       setMessages(prev => [
         ...prev,
@@ -234,13 +310,17 @@ export default function StudentVivaSimulator() {
       ]);
 
       if (callActiveRef.current) {
-        speakAndThen(`Well answered! You scored ${result.score} out of 10. ${result.feedback}`, () => {
+        const spokenSummary =
+          result.matched.length === 0
+            ? `Your answer does not match this question. You scored ${result.score} out of 10. Please focus on ${result.missing.slice(0, 2).join(' and ')}.`
+            : `You scored ${result.score} out of 10 with ${result.accuracy}. ${result.feedback}`;
+        speakAndThen(spokenSummary, () => {
           setCallState('idle');
         });
       } else {
         setCallState('idle');
       }
-    }, 900);
+    }, 750);
   };
 
   const handleNextQuestion = () => {
@@ -446,7 +526,7 @@ export default function StudentVivaSimulator() {
                 <div className="max-w-[85%] rounded-2xl px-4 py-2.5 text-xs bg-rose-50 border border-rose-200 text-rose-900">
                   <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-rose-600 mb-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
-                    Speaking Live...
+                    Speaking Live (auto-sends when you pause)...
                   </span>
                   {liveTranscript || 'Listening to your microphone...'}
                 </div>
