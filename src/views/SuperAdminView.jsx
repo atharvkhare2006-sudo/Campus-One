@@ -40,75 +40,70 @@ export default function SuperAdminView() {
 
   return (
     <div className="space-y-6">
-      {/* SaaS Welcome Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 p-6 md:p-8 text-white shadow-xl">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold uppercase tracking-wider mb-3">
-              Super Admin SaaS Headquarters
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-              Campus One Enterprise Network
-            </h1>
-            <p className="mt-1 text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Global control panel to onboard universities, approve institutional licenses, and monitor multi-tenant campus operations.
-            </p>
-          </div>
-          <button
-            onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-600 font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
-          >
-            <Plus className="w-5 h-5" />
-            <span>Onboard New College</span>
-          </button>
+      {/* Page Header */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            Campus One Enterprise Network
+          </h1>
+          <p className="mt-1 text-sm text-slate-500 max-w-2xl">
+            Onboard universities, manage institutional licenses, and monitor multi-tenant campus operations.
+          </p>
         </div>
+        <button
+          onClick={() => setIsAddModalOpen(true)}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-semibold text-white transition-colors btn-press shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Onboard New College</span>
+        </button>
       </div>
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Colleges</p>
-            <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{approvedCount}</h3>
-            <p className="text-xs text-emerald-600 font-semibold mt-1 flex items-center gap-1">
-              <TrendingUp className="w-3.5 h-3.5" /> +100% renewal rate
+            <p className="text-xs font-medium text-slate-500">Active Colleges</p>
+            <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{approvedCount}</h3>
+            <p className="text-xs text-emerald-600 font-medium mt-1 flex items-center gap-1">
+              <TrendingUp className="w-3.5 h-3.5" /> 100% renewal rate
             </p>
           </div>
-          <div className="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
-            <Building2 className="w-6 h-6" />
+          <div className="p-2.5 bg-slate-100 text-slate-700 rounded-lg">
+            <Building2 className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Pending Approvals</p>
-            <h3 className="text-2xl font-extrabold text-amber-600 mt-1">{pendingCount}</h3>
-            <p className="text-xs text-slate-500 mt-1">Institutes waiting review</p>
+            <p className="text-xs font-medium text-slate-500">Pending Approvals</p>
+            <h3 className="text-2xl font-bold text-amber-600 mt-1 tabular-nums">{pendingCount}</h3>
+            <p className="text-xs text-slate-500 mt-1">Institutes awaiting review</p>
           </div>
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-2xl">
-            <Clock className="w-6 h-6" />
+          <div className="p-2.5 bg-amber-50 text-amber-600 rounded-lg">
+            <Clock className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Enrolled Students</p>
-            <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{totalStudents.toLocaleString()}</h3>
-            <p className="text-xs text-indigo-600 font-semibold mt-1">Across all colleges</p>
+            <p className="text-xs font-medium text-slate-500">Total Enrolled Students</p>
+            <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{totalStudents.toLocaleString()}</h3>
+            <p className="text-xs text-slate-500 mt-1">Across all campuses</p>
           </div>
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl">
-            <GraduationCap className="w-6 h-6" />
+          <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-lg">
+            <GraduationCap className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Faculty</p>
-            <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{totalFaculty.toLocaleString()}</h3>
-            <p className="text-xs text-purple-600 font-semibold mt-1">Professors & HODs</p>
+            <p className="text-xs font-medium text-slate-500">Active Faculty</p>
+            <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{totalFaculty.toLocaleString()}</h3>
+            <p className="text-xs text-slate-500 mt-1">Professors & HODs</p>
           </div>
-          <div className="p-3 bg-purple-50 text-purple-600 rounded-2xl">
-            <Users className="w-6 h-6" />
+          <div className="p-2.5 bg-slate-100 text-slate-700 rounded-lg">
+            <Users className="w-5 h-5" />
           </div>
         </div>
       </div>
@@ -217,7 +212,7 @@ export default function SuperAdminView() {
                           <CheckCircle className="w-3.5 h-3.5" /> Approved
                         </span>
                       ) : isPending ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 animate-pulse">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                           <Clock className="w-3.5 h-3.5" /> Awaiting Review
                         </span>
                       ) : (

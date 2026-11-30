@@ -9,85 +9,72 @@ export default function RoleSwitcher() {
     {
       id: 'super_admin',
       label: 'Super Admin',
-      sub: 'Platform Owner',
-      icon: <Shield className="w-4 h-4" />,
-      color: 'hover:border-indigo-500 hover:text-indigo-600',
-      activeColor: 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+      icon: <Shield className="w-3.5 h-3.5" />
     },
     {
       id: 'college_admin',
       label: 'College Admin',
-      sub: 'AITM Bhopal',
-      icon: <Building2 className="w-4 h-4" />,
-      color: 'hover:border-blue-500 hover:text-blue-600',
-      activeColor: 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+      icon: <Building2 className="w-3.5 h-3.5" />
     },
     {
       id: 'faculty',
       label: 'Faculty',
-      sub: 'Dr. Ananya Pandey',
-      icon: <GraduationCap className="w-4 h-4" />,
-      color: 'hover:border-purple-500 hover:text-purple-600',
-      activeColor: 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+      icon: <GraduationCap className="w-3.5 h-3.5" />
     },
     {
       id: 'student',
       label: 'Student',
-      sub: 'Rohan (BCA 3rd)',
-      icon: <UserCheck className="w-4 h-4" />,
-      color: 'hover:border-emerald-500 hover:text-emerald-600',
-      activeColor: 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
+      icon: <UserCheck className="w-3.5 h-3.5" />
     },
     {
       id: 'parent',
       label: 'Parent Admin',
-      sub: 'Parent Portal',
-      icon: <Users className="w-4 h-4" />,
-      color: 'hover:border-amber-500 hover:text-amber-600',
-      activeColor: 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
+      icon: <Users className="w-3.5 h-3.5" />
     }
   ];
 
   return (
-    <div className="bg-slate-900 text-white px-4 py-2 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div className="flex items-center gap-2 text-slate-300 font-medium">
-        <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span className="font-bold uppercase tracking-wider text-[10px]">Enterprise Live</span>
+    <div className="bg-slate-950 text-slate-300 border-b border-slate-800/90 text-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-slate-400">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            Live Workspace
+          </span>
+          <span className="text-slate-700 hidden sm:inline">|</span>
+          <span className="hidden sm:inline text-slate-400 font-medium">Portal Switcher</span>
         </div>
-        <span className="hidden sm:inline text-slate-300 font-semibold">Institutional Portal Navigation:</span>
-      </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
-        {roles.map((r) => {
-          const isActive = currentRole === r.id;
-          const isAuthed = r.id === 'super_admin' || Boolean(authenticatedSessions && authenticatedSessions[r.id]);
+        <nav className="flex items-center gap-1 overflow-x-auto" aria-label="Portal Navigation">
+          {roles.map((r) => {
+            const isActive = currentRole === r.id;
+            const isAuthed = r.id === 'super_admin' || Boolean(authenticatedSessions && authenticatedSessions[r.id]);
 
-          return (
-            <button
-              key={r.id}
-              onClick={() => switchRole(r.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-medium transition-all ${
-                isActive
-                  ? r.activeColor
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60'
-              }`}
-            >
-              {r.icon}
-              <span className="font-semibold">{r.label}</span>
-              {/* Security lock/check badge */}
-              {r.id !== 'super_admin' && (
-                <span className="ml-0.5 opacity-80" title={isAuthed ? 'Authenticated' : 'Requires Login ID'}>
-                  {isAuthed ? (
-                    <CheckCircle2 className="w-3 h-3 text-emerald-400 inline" />
-                  ) : (
-                    <Lock className="w-3 h-3 text-slate-400 inline" />
-                  )}
-                </span>
-              )}
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={r.id}
+                onClick={() => switchRole(r.id)}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-colors whitespace-nowrap btn-press ${
+                  isActive
+                    ? 'bg-white/12 text-white border border-white/15 shadow-xs'
+                    : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'
+                }`}
+              >
+                {r.icon}
+                <span>{r.label}</span>
+                {r.id !== 'super_admin' && (
+                  <span title={isAuthed ? 'Authenticated' : 'Requires Login ID'}>
+                    {isAuthed ? (
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    ) : (
+                      <Lock className="w-3 h-3 text-slate-500" />
+                    )}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

@@ -68,29 +68,26 @@ export default function RoleGatekeeper({ role, roleTitle, children }) {
   const meta = roleMeta[role] || roleMeta.college_admin;
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center py-10 px-4 animate-fadeIn">
-      <div className="max-w-xl w-full bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden">
-        {/* Top Restricted Banner */}
-        <div className={`p-8 bg-gradient-to-br ${meta.themeBg} text-white relative overflow-hidden`}>
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
-          
-          <div className="relative z-10">
-            <div className="flex items-center justify-between mb-4">
-              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${meta.badge}`}>
-                <Lock className="w-3.5 h-3.5" /> Institutional Access Restricted
-              </span>
-              <span className="text-[11px] text-slate-300 font-mono bg-white/10 px-2 py-0.5 rounded-md">
-                Gatekeeper v2.0
-              </span>
+    <div className="min-h-[65vh] flex items-center justify-center py-10 px-4 animate-fadeIn">
+      <div className="max-w-lg w-full bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        {/* Top Restricted Header */}
+        <div className="px-6 py-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs shrink-0">
+              {meta.icon}
             </div>
-
-            <h2 className="text-2xl font-black tracking-tight flex items-center gap-2.5">
-              <span>{meta.name}</span>
-            </h2>
-            <p className="text-xs text-slate-200 mt-2 leading-relaxed">
-              Confidential institutional data is protected. You must verify your assigned Login ID & Password before accessing student records, attendance or administration tools.
-            </p>
+            <div>
+              <h2 className="text-lg font-bold tracking-tight text-slate-900">
+                {meta.name}
+              </h2>
+              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                Authentication required to access institutional records, attendance, or administrative controls.
+              </p>
+            </div>
           </div>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-200/70 text-slate-700 shrink-0">
+            <Lock className="w-3 h-3" /> Locked
+          </span>
         </div>
 
         {/* Action & Explanation Body */}

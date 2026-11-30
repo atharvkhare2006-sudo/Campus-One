@@ -107,39 +107,35 @@ export default function ParentView() {
 
   return (
     <div className="space-y-6">
-      {/* Parent Header Banner */}
-      <div className="bg-gradient-to-r from-amber-900 via-orange-950 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Parent Header */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider mb-2">
-            <Users className="w-3.5 h-3.5" />
-            Guardian & Parent Oversight Portal
-          </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-            Welcome, {guardianName}
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            {guardianName}
           </h1>
-          <p className="text-xs text-amber-200 mt-1 max-w-xl">
-            Ward: <strong className="text-white font-semibold">{wardData.name}</strong> • Roll No: <span className="font-mono font-bold text-white bg-white/20 px-1.5 py-0.5 rounded">{wardData.rollNo}</span> • {wardData.course} (Sem {wardData.semester}) • {currentCollege?.name || 'AITM Bhopal'}
+          <p className="text-xs text-slate-500 mt-1 max-w-xl">
+            Ward: <strong className="text-slate-800 font-semibold">{wardData.name}</strong> • Roll No: <span className="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">{wardData.rollNo}</span> • {wardData.course} (Sem {wardData.semester}) • {currentCollege?.name || 'AITM Bhopal'}
           </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-900/60 backdrop-blur-md rounded-2xl border border-white/10 self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80 self-start lg:self-auto">
           {[
             { id: 'overview', label: 'Overview' },
             { id: 'attendance', label: 'Live Attendance' },
             { id: 'academics', label: 'Report Card' },
             { id: 'fees', label: 'Fees & Online Pay' },
-            { id: 'advisory', label: 'AI Career Roadmap' },
+            { id: 'advisory', label: 'Career Roadmap' },
             { id: 'leaves', label: `Leaves (${leaveRequests.length})` },
             { id: 'mentor', label: 'Mentor Connect' }
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {tab.label}

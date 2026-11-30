@@ -40,53 +40,50 @@ export default function FacultyView() {
 
   return (
     <div className="space-y-6">
-      {/* Faculty Hero Banner */}
-      <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Faculty Header */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold uppercase tracking-wider mb-2">
-            Faculty Portal & Academic Hub
-          </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
             Welcome, {activeFaculty?.name || 'Faculty Member'}
           </h1>
-          <p className="text-xs text-purple-200 mt-1 max-w-xl">
-            {activeFaculty?.designation || 'Faculty Member'} • Department of {activeFaculty?.department || 'Computer Applications'} • Faculty ID: <span className="font-mono font-bold text-white bg-white/20 px-1.5 py-0.5 rounded">{activeFaculty?.loginId || 'FAC-BCA-101'}</span>. Upload course notes, conduct attendance, and admit students directly.
+          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+            {activeFaculty?.designation || 'Faculty Member'} • Department of {activeFaculty?.department || 'Computer Applications'} • ID: <span className="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">{activeFaculty?.loginId || 'FAC-BCA-101'}</span>
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setIsAttendanceOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 font-semibold text-white shadow-lg shadow-emerald-600/30 transition-all hover:scale-[1.02] text-xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 font-semibold text-white transition-colors text-xs btn-press"
           >
-            <ShieldCheck className="w-4 h-4" />
+            <ShieldCheck className="w-3.5 h-3.5" />
             Take Attendance
           </button>
           <button
             onClick={() => setIsAddStudentOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all hover:scale-[1.02] text-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
           >
-            <UserPlus className="w-4 h-4" />
-            Enroll Student (ID Gen)
+            <UserPlus className="w-3.5 h-3.5" />
+            Enroll Student
           </button>
           <button
             onClick={() => setIsExamPaperOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 font-semibold text-white shadow-lg shadow-purple-600/30 transition-all hover:scale-[1.02] text-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
           >
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            AI Exam Paper Architect
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            Exam Paper Architect
           </button>
           <button
             onClick={() => setIsUploadOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-500 hover:bg-indigo-600 font-semibold text-white shadow-lg shadow-indigo-500/30 transition-all hover:scale-[1.02] text-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
           >
-            <Upload className="w-4 h-4" />
-            Upload Study Material
+            <Upload className="w-3.5 h-3.5" />
+            Upload Material
           </button>
           <button
             onClick={() => setIsEventOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 font-semibold text-white shadow-lg shadow-purple-600/30 transition-all hover:scale-[1.02] text-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
           >
-            <Calendar className="w-4 h-4" />
+            <Calendar className="w-3.5 h-3.5" />
             Host Event
           </button>
         </div>

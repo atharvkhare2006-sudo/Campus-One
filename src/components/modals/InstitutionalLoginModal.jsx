@@ -97,30 +97,25 @@ export default function InstitutionalLoginModal({ isOpen: propIsOpen, onClose: p
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-md animate-fadeIn">
-      <div className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-fadeIn">
+      <div className="bg-white rounded-2xl max-w-lg w-full shadow-xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col animate-scaleIn">
         {/* Header */}
-        <div className="p-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-white/10 rounded-2xl shadow-inner border border-white/10">
-              <KeyRound className="w-6 h-6 text-indigo-300" />
+            <div className="p-2 bg-white rounded-xl border border-slate-200 shadow-2xs">
+              <KeyRound className="w-5 h-5 text-slate-700" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-lg font-black tracking-tight">Institutional Login Gate</h3>
-                <span className="text-[10px] uppercase font-bold bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded-full border border-indigo-400/30">
-                  Permission Required
-                </span>
-              </div>
-              <p className="text-xs text-indigo-200 mt-0.5">Authentication required to view confidential portal data</p>
+              <h3 className="text-base font-bold tracking-tight text-slate-900">Institutional Sign In</h3>
+              <p className="text-xs text-slate-500">Verify your assigned credentials to unlock this portal</p>
             </div>
           </div>
           <button
             onClick={handleClose}
-            className="p-2 rounded-full hover:bg-white/10 text-white/80 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500 transition-colors"
             title="Close Pop-up"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 

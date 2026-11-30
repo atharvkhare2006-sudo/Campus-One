@@ -73,37 +73,37 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
-              <GraduationCap className="w-6 h-6" />
+            <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white shrink-0">
+              <GraduationCap className="w-5 h-5" />
             </div>
             <div className="shrink-0">
               <div className="flex items-center gap-1.5 whitespace-nowrap">
-                <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="text-lg font-bold tracking-tight text-slate-900">
                   Campus One
                 </span>
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/60 uppercase">
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 uppercase tracking-wide">
                   OS
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 font-medium hidden sm:block whitespace-nowrap">
+              <p className="text-[11px] text-slate-500 font-normal hidden sm:block whitespace-nowrap">
                 All-in-One Higher Ed & Campus Operating System
               </p>
             </div>
           </div>
 
           {/* Right Action Items */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {/* Live API Status Indicator */}
-            <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold animate-pulseGlow">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>API: Online</span>
+            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50/80 text-emerald-700 border border-emerald-200/80 text-[11px] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>API Online</span>
             </div>
 
             {/* Quick Reset State button */}
             <button
               onClick={resetDemoData}
               title="Reset State to Defaults"
-              className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all duration-200 hidden xl:flex items-center gap-1.5 text-xs btn-press"
+              className="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors hidden xl:flex items-center gap-1.5 text-xs font-medium btn-press"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset State</span>
@@ -112,11 +112,12 @@ export default function Navbar() {
             {/* Notification Bell */}
             <div className="relative">
               <button
-                className="p-2 text-slate-600 hover:text-indigo-600 hover:bg-slate-100 rounded-xl transition-colors relative"
+                className="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors relative"
                 title="Circulars & Notifications"
+                aria-label="Circulars and Notifications"
               >
-                <Bell className="w-5 h-5" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse" />
+                <Bell className="w-4.5 h-4.5" />
+                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 ring-2 ring-white" />
               </button>
             </div>
 

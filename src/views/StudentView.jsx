@@ -77,17 +77,14 @@ export default function StudentView() {
 
   return (
     <div className="space-y-6">
-      {/* Student Welcome Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Student Header */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider mb-2">
-            Student Learning Portal
-          </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-            Hi {activeStudent?.name || 'Student'} 👋
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            {activeStudent?.name || 'Student'}
           </h1>
-          <p className="text-xs text-emerald-200 mt-1 max-w-xl">
-            {activeStudent?.department || 'BCA'} {activeStudent?.semester ? `Sem ${activeStudent.semester}` : '3rd Sem'} (Sec {activeStudent?.section || 'A'}) • Roll No: <span className="font-mono font-bold text-white bg-white/20 px-1.5 py-0.5 rounded">{activeStudent?.enrollmentNo || '0103CA231045'}</span> • Attendance: <strong className="text-emerald-300 font-bold">{activeStudent?.attendance || '88%'}</strong> • {currentCollege?.name || 'AITM Bhopal'}.
+          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+            {activeStudent?.department || 'BCA'} {activeStudent?.semester ? `Sem ${activeStudent.semester}` : '3rd Sem'} (Sec {activeStudent?.section || 'A'}) • Roll No: <span className="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">{activeStudent?.enrollmentNo || '0103CA231045'}</span> • Attendance: <strong className="text-emerald-700 font-semibold tabular-nums">{activeStudent?.attendance || '88%'}</strong> • {currentCollege?.name || 'AITM Bhopal'}
           </p>
         </div>
 

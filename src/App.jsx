@@ -52,9 +52,11 @@ function DashboardContent() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200/80 py-6 mt-12 text-center text-xs text-slate-400">
-        <p className="font-semibold text-slate-600">Campus One • All-in-One Higher Ed & Campus Operating System</p>
-        <p className="mt-1">Developed for BCA Final Project • Multi-Tenant Architecture with Python & MySQL Integration</p>
+      <footer className="bg-white border-t border-slate-200/80 py-5 mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p className="font-medium text-slate-700">Campus One OS — Higher Education Management Platform</p>
+          <p className="text-slate-400">Multi-Tenant Architecture • React, Python Flask & MySQL</p>
+        </div>
       </footer>
 
       {/* Floating 24/7 Campus AI Chatbot */}
