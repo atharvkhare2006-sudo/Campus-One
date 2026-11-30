@@ -43,9 +43,17 @@ export default function FacultyView() {
       {/* Faculty Header */}
       <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/70 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
-            <BookOpen className="w-5 h-5" />
-          </div>
+          {activeFaculty?.photoUrl ? (
+            <img
+              src={activeFaculty.photoUrl}
+              alt={activeFaculty.name}
+              className="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0 mt-0.5"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/70 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+              <BookOpen className="w-5 h-5" />
+            </div>
+          )}
           <div>
             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
               Welcome, {activeFaculty?.name || 'Faculty Member'}

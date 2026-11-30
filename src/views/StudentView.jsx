@@ -80,9 +80,17 @@ export default function StudentView() {
       {/* Student Header */}
       <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-            <BookOpen className="w-5 h-5" />
-          </div>
+          {activeStudent?.photoUrl ? (
+            <img
+              src={activeStudent.photoUrl}
+              alt={activeStudent.name}
+              className="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0 mt-0.5"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+              <BookOpen className="w-5 h-5" />
+            </div>
+          )}
           <div>
             <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
               {activeStudent?.name || 'Student'}

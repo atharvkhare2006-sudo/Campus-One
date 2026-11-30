@@ -137,9 +137,17 @@ export default function CollegeAdminView() {
             {filteredFaculty.map((f) => (
               <div key={f.id} className="p-4 flex items-center justify-between hover:bg-slate-50/60 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 font-bold flex items-center justify-center text-sm">
-                    {f.name.split(' ').map((n) => n[0]).join('').substring(0, 2)}
-                  </div>
+                  {f.photoUrl ? (
+                    <img
+                      src={f.photoUrl}
+                      alt={f.name}
+                      className="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 font-bold flex items-center justify-center text-sm shrink-0">
+                      {f.name.split(' ').map((n) => n[0]).join('').substring(0, 2)}
+                    </div>
+                  )}
                   <div>
                     <div className="flex items-center gap-2">
                       <h4 className="font-bold text-slate-900 text-sm">{f.name}</h4>

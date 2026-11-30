@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { X, UserPlus, GraduationCap, RefreshCw, KeyRound, ShieldCheck } from 'lucide-react';
+import { X, UserPlus, GraduationCap, RefreshCw, KeyRound, ShieldCheck, Camera, Trash2 } from 'lucide-react';
 
 export default function AddFacultyModal({ isOpen, onClose }) {
-  const { addFacultyMember, departments, subjects } = useApp();
+  const { addFacultyMember, departments, subjects, showToast } = useApp();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [department, setDepartment] = useState('BCA');
   const [designation, setDesignation] = useState('Assistant Professor');
   const [selectedSubject, setSelectedSubject] = useState(subjects[0]?.name || '');
   const [phone, setPhone] = useState('');
+  const [photoUrl, setPhotoUrl] = useState('');
 
   // Editable & Auto-generated unique Faculty ID & Password
   const generateUniqueFacultyId = (dept) => {
@@ -41,6 +42,24 @@ export default function AddFacultyModal({ isOpen, onClose }) {
     setFacultyPassword(generateDefaultFacultyPassword(department || 'bca'));
   };
 
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Please select a valid image file (JPG, PNG, WEBP).', 'error');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Photo must be smaller than 2 MB.', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      setPhotoUrl(String(ev.target?.result || ''));
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!name.trim()) return;
@@ -53,12 +72,14 @@ export default function AddFacultyModal({ isOpen, onClose }) {
       subjects: selectedSubject ? [selectedSubject] : ['Computer Fundamentals'],
       phone: phone || '+91 98900 12345',
       loginId: facultyLoginId.trim(),
-      tempPassword: facultyPassword.trim()
+      tempPassword: facultyPassword.trim(),
+      photoUrl: photoUrl || ''
     });
 
     setName('');
     setEmail('');
     setPhone('');
+    setPhotoUrl('');
     onClose();
   };
 
@@ -83,6 +104,42 @@ export default function AddFacultyModal({ isOpen, onClose }) {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto">
+          {/* Faculty Photo Upload */}
+          <div className="flex items-center gap-4 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <div className="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+              {photoUrl ? (
+                <img src={photoUrl} alt="Faculty preview" className="w-full h-full object-cover" />
+              ) : (
+                <Camera className="w-6 h-6 text-slate-400" />
+              )}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-bold text-slate-800">Faculty Profile Photo</p>
+              <p className="text-[11px] text-slate-500">Displayed in College Admin directory & Faculty Portal</p>
+              <div className="flex items-center gap-2 mt-1.5">
+                <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-[11px] border border-indigo-200 cursor-pointer transition-colors">
+                  <Camera className="w-3 h-3" />
+                  {photoUrl ? 'Change Photo' : 'Upload Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+                {photoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setPhotoUrl('')}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 text-[11px] font-medium"
+                  >
+                    <Trash2 className="w-3 h-3" /> Remove
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           <div>
             <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
               Faculty Full Name *
