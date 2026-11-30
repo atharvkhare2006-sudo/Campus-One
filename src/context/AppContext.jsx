@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import {
   initialColleges,
   initialDepartments,
@@ -14,6 +14,25 @@ import {
 } from '../data/mockData';
 
 const AppContext = createContext();
+
+// ─── Security Utilities ───
+
+/** Sanitize text input — strips HTML tags, script patterns, null bytes */
+const sanitizeInput = (value, maxLen = 500) => {
+  if (typeof value !== 'string') return '';
+  let clean = value
+    .replace(/<[^>]*>/g, '')                           // strip HTML tags
+    .replace(/(?:javascript|on\w+)\s*[:=]/gi, '')      // strip JS injection
+    .replace(/\x00/g, '');                             // strip null bytes
+  return clean.slice(0, maxLen).trim();
+};
+
+/** Session timeout duration (30 minutes) */
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
+
+/** Login rate limit config */
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_COOLDOWN_MS = 30 * 1000; // 30 seconds
 
 export function AppProvider({ children }) {
   // Persistent or initial state
@@ -105,6 +124,9 @@ export function AppProvider({ children }) {
   const [selectedCollegeId, setSelectedCollegeId] = useState('col-1');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
+  const loginAttemptsRef = useRef({ count: 0, lockedUntil: 0 });
+  const inactivityTimerRef = useRef(null);
 
   // Sync to local storage
   useEffect(() => {
@@ -201,12 +223,56 @@ export function AppProvider({ children }) {
     return newReceipt;
   };
 
-  const showToast = (message, type = 'success') => {
+  const dismissToast = useCallback(() => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setToast(null);
+  }, []);
+
+  const showToast = useCallback((message, type = 'success') => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
     setToast({ message, type });
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setToast(null);
+      toastTimerRef.current = null;
     }, 3500);
-  };
+  }, []);
+
+  // Auto-lock non-super_admin portals after 30 minutes of inactivity
+  useEffect(() => {
+    const resetInactivityTimer = () => {
+      if (inactivityTimerRef.current) {
+        clearTimeout(inactivityTimerRef.current);
+      }
+      inactivityTimerRef.current = setTimeout(() => {
+        setAuthenticatedSessions(prev => {
+          const hasNonAdminSession = prev.college_admin || prev.faculty || prev.student || prev.parent;
+          if (!hasNonAdminSession) return prev;
+          showToast('Session locked due to 30 minutes of inactivity.', 'info');
+          return {
+            super_admin: prev.super_admin,
+            college_admin: null,
+            faculty: null,
+            student: null,
+            parent: null
+          };
+        });
+      }, SESSION_TIMEOUT_MS);
+    };
+
+    const eventsList = ['mousedown', 'keydown', 'touchstart'];
+    eventsList.forEach(evt => window.addEventListener(evt, resetInactivityTimer, { passive: true }));
+    resetInactivityTimer();
+
+    return () => {
+      if (inactivityTimerRef.current) clearTimeout(inactivityTimerRef.current);
+      eventsList.forEach(evt => window.removeEventListener(evt, resetInactivityTimer));
+    };
+  }, [showToast]);
 
   // Helper to open/close login modal for specific role
   const openLoginModal = (targetRole = 'college_admin') => {
@@ -324,7 +390,31 @@ export function AppProvider({ children }) {
   };
 
   const loginWithCredentials = ({ role, loginId, password }) => {
-    const cleanId = (loginId || '').trim().toLowerCase();
+    const now = Date.now();
+    if (loginAttemptsRef.current.lockedUntil > now) {
+      const waitSec = Math.ceil((loginAttemptsRef.current.lockedUntil - now) / 1000);
+      showToast(`Too many failed attempts. Please wait ${waitSec}s before trying again.`, 'error');
+      return false;
+    }
+
+    const cleanId = sanitizeInput(loginId || '', 120).toLowerCase();
+    const cleanPass = (password || '').trim();
+
+    const recordFailure = () => {
+      loginAttemptsRef.current.count += 1;
+      if (loginAttemptsRef.current.count >= MAX_LOGIN_ATTEMPTS) {
+        loginAttemptsRef.current.lockedUntil = Date.now() + LOGIN_COOLDOWN_MS;
+        loginAttemptsRef.current.count = 0;
+        showToast('Too many failed attempts. Login locked for 30 seconds.', 'error');
+      } else {
+        showToast('Login failed: Invalid credentials or Login ID.', 'error');
+      }
+      return false;
+    };
+
+    const recordSuccess = () => {
+      loginAttemptsRef.current = { count: 0, lockedUntil: 0 };
+    };
 
     // 1. College Admin Login
     if (role === 'college_admin') {
@@ -333,7 +423,9 @@ export function AppProvider({ children }) {
              (c.code && c.code.toLowerCase() === cleanId) ||
              (c.adminEmail && c.adminEmail.toLowerCase() === cleanId)
       );
-      if (match) {
+      const expectedPass = match?.tempPassword || (match?.code ? `${match.code.toLowerCase()}@admin2026` : '');
+      if (match && cleanPass === expectedPass) {
+        recordSuccess();
         setSelectedCollegeId(match.id);
         setCurrentRole('college_admin');
         setAuthenticatedSessions(prev => ({
@@ -343,6 +435,7 @@ export function AppProvider({ children }) {
         showToast(`Authenticated as ${match.name}! (ID: ${match.loginId || match.code})`, 'success');
         return true;
       }
+      return recordFailure();
     }
 
     // 2. Faculty Login
@@ -351,7 +444,9 @@ export function AppProvider({ children }) {
         f => (f.loginId && f.loginId.toLowerCase() === cleanId) ||
              (f.email && f.email.toLowerCase() === cleanId)
       );
-      if (match) {
+      const expectedPass = match?.tempPassword || 'faculty@aitm';
+      if (match && cleanPass === expectedPass) {
+        recordSuccess();
         setCurrentRole('faculty');
         setAuthenticatedSessions(prev => ({
           ...prev,
@@ -360,6 +455,7 @@ export function AppProvider({ children }) {
         showToast(`Welcome Dr./Prof. ${match.name}! (ID: ${match.loginId || 'FAC-BCA-101'})`, 'success');
         return true;
       }
+      return recordFailure();
     }
 
     // 3. Student Login
@@ -369,7 +465,9 @@ export function AppProvider({ children }) {
              (s.enrollmentNo && s.enrollmentNo.toLowerCase() === cleanId) ||
              (s.email && s.email.toLowerCase() === cleanId)
       );
-      if (match) {
+      const expectedPass = match?.tempPassword || 'student@rohan';
+      if (match && cleanPass === expectedPass) {
+        recordSuccess();
         setCurrentRole('student');
         setAuthenticatedSessions(prev => ({
           ...prev,
@@ -378,6 +476,7 @@ export function AppProvider({ children }) {
         showToast(`Welcome ${match.name} (Roll: ${match.enrollmentNo})!`, 'success');
         return true;
       }
+      return recordFailure();
     }
 
     // 4. Parent Login (Linked directly to Student ID)
@@ -387,7 +486,9 @@ export function AppProvider({ children }) {
              (s.loginId && s.loginId.toLowerCase() === cleanId) ||
              (s.phone && s.phone.includes(cleanId))
       );
-      if (match) {
+      const expectedPin = match?.parentPin || '95891';
+      if (match && cleanPass === expectedPin) {
+        recordSuccess();
         setCurrentRole('parent');
         setAuthenticatedSessions(prev => ({
           ...prev,
@@ -396,21 +497,25 @@ export function AppProvider({ children }) {
         showToast(`Guardian access granted for ward: ${match.name} (${match.enrollmentNo})!`, 'success');
         return true;
       }
+      return recordFailure();
     }
 
     // 5. Super Admin Login
     if (role === 'super_admin') {
-      setCurrentRole('super_admin');
-      setAuthenticatedSessions(prev => ({
-        ...prev,
-        super_admin: { role: 'super_admin', name: 'Super Admin HQ', loginId: 'admin@campusone.io' }
-      }));
-      showToast('Super Admin Platform Headquarters authenticated!', 'success');
-      return true;
+      if (cleanId === 'admin@campusone.io' && cleanPass === 'superadmin@2026') {
+        recordSuccess();
+        setCurrentRole('super_admin');
+        setAuthenticatedSessions(prev => ({
+          ...prev,
+          super_admin: { role: 'super_admin', name: 'Super Admin HQ', loginId: 'admin@campusone.io' }
+        }));
+        showToast('Super Admin Platform Headquarters authenticated!', 'success');
+        return true;
+      }
+      return recordFailure();
     }
 
-    showToast('Login failed: Invalid credentials or Login ID.', 'error');
-    return false;
+    return recordFailure();
   };
 
   const toggleFacultyStatus = (facultyId) => {
@@ -628,6 +733,8 @@ export function AppProvider({ children }) {
         setActiveTab,
         toast,
         showToast,
+        dismissToast,
+        sanitizeInput,
         // Authentication & Session Gatekeeper
         authenticatedSessions,
         loginModalConfig,
