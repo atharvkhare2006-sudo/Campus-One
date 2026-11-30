@@ -16,10 +16,22 @@ import {
 import { useApp } from '../context/AppContext';
 
 export default function FeeStructureManager() {
-  const { feeStructures, updateFeeStructure, currentCollege, authenticatedSessions } = useApp();
+  const { feeStructures, updateFeeStructure, addFeeStructure, currentCollege, authenticatedSessions } = useApp();
   const activeCollege = authenticatedSessions?.college_admin || currentCollege;
 
   const [editingDept, setEditingDept] = useState(null);
+  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [addForm, setAddForm] = useState({
+    department: '',
+    courseName: '',
+    semester: 3,
+    tuitionFee: 22000,
+    labLibraryFee: 3500,
+    examFee: 2000,
+    developmentFee: 2500,
+    dueDate: '2026-12-15',
+    lateFeePerDay: 50
+  });
   const [editForm, setEditForm] = useState({
     tuitionFee: 0,
     labLibraryFee: 0,
@@ -48,6 +60,31 @@ export default function FeeStructureManager() {
     setEditingDept(null);
   };
 
+  const handleSaveAdd = (e) => {
+    e.preventDefault();
+    const created = addFeeStructure(addForm);
+    if (created) {
+      setIsAddOpen(false);
+      setAddForm({
+        department: '',
+        courseName: '',
+        semester: 3,
+        tuitionFee: 22000,
+        labLibraryFee: 3500,
+        examFee: 2000,
+        developmentFee: 2500,
+        dueDate: '2026-12-15',
+        lateFeePerDay: 50
+      });
+    }
+  };
+
+  const addTotalCalculated =
+    Number(addForm.tuitionFee || 0) +
+    Number(addForm.labLibraryFee || 0) +
+    Number(addForm.examFee || 0) +
+    Number(addForm.developmentFee || 0);
+
   const currentTotalCalculated =
     Number(editForm.tuitionFee || 0) +
     Number(editForm.labLibraryFee || 0) +
@@ -70,9 +107,19 @@ export default function FeeStructureManager() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-xs font-bold text-slate-700 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-          <Receipt className="w-4 h-4 text-emerald-600" />
-          <span>Active Academic Year: 2026-27</span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-slate-700 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
+            <Receipt className="w-4 h-4 text-emerald-600" />
+            <span>Active Academic Year: 2026-27</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsAddOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-sm shadow-indigo-600/15 transition-colors btn-press"
+          >
+            <Plus className="w-4 h-4" />
+            Add Subject / Stream
+          </button>
         </div>
       </div>
 
@@ -255,6 +302,167 @@ export default function FeeStructureManager() {
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all"
                 >
                   <Save className="w-3.5 h-3.5" /> Save Fee Schedule
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Subject / Stream Modal */}
+      {isAddOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-scaleIn">
+            <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-indigo-50 border border-indigo-200/70 rounded-xl">
+                  <Plus className="w-5 h-5 text-indigo-600" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Add Subject / Stream Fee Structure</h3>
+                  <p className="text-xs text-slate-500">Create a new stream or subject fee schedule</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsAddOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveAdd} className="p-6 space-y-4">
+              <div className="grid grid-cols-3 gap-3">
+                <div className="col-span-2">
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Subject / Stream Code *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. B.Sc IT, AI & ML, Cyber Security"
+                    value={addForm.department}
+                    onChange={(e) => setAddForm({ ...addForm, department: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Semester *</label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="8"
+                    required
+                    value={addForm.semester}
+                    onChange={(e) => setAddForm({ ...addForm, semester: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-slate-700 block mb-1">Full Course / Subject Name *</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Bachelor of Science in Information Technology"
+                  value={addForm.courseName}
+                  onChange={(e) => setAddForm({ ...addForm, courseName: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Tuition Fee (₹)</label>
+                  <input
+                    type="number"
+                    required
+                    value={addForm.tuitionFee}
+                    onChange={(e) => setAddForm({ ...addForm, tuitionFee: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Lab & Library Fee (₹)</label>
+                  <input
+                    type="number"
+                    required
+                    value={addForm.labLibraryFee}
+                    onChange={(e) => setAddForm({ ...addForm, labLibraryFee: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Exam Fee (₹)</label>
+                  <input
+                    type="number"
+                    required
+                    value={addForm.examFee}
+                    onChange={(e) => setAddForm({ ...addForm, examFee: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Development Fee (₹)</label>
+                  <input
+                    type="number"
+                    required
+                    value={addForm.developmentFee}
+                    onChange={(e) => setAddForm({ ...addForm, developmentFee: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Due Date</label>
+                  <input
+                    type="date"
+                    required
+                    value={addForm.dueDate}
+                    onChange={(e) => setAddForm({ ...addForm, dueDate: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1">Late Fee / Day (₹)</label>
+                  <input
+                    type="number"
+                    required
+                    value={addForm.lateFeePerDay}
+                    onChange={(e) => setAddForm({ ...addForm, lateFeePerDay: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-indigo-700 block">
+                    Total Semester Fee:
+                  </span>
+                  <span className="text-lg font-bold text-indigo-900 tabular-nums">
+                    ₹{addTotalCalculated.toLocaleString('en-IN')}
+                  </span>
+                </div>
+                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  Live Sync Ready
+                </span>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setIsAddOpen(false)}
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-sm transition-colors btn-press"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Add Subject / Stream
                 </button>
               </div>
             </form>

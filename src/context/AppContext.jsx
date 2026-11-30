@@ -195,6 +195,48 @@ export function AppProvider({ children }) {
     showToast(`Fee structure updated for ${deptCode.toUpperCase()}! Total: ₹${Number(updatedData.tuitionFee || 0) + Number(updatedData.labLibraryFee || 0) + Number(updatedData.examFee || 0) + Number(updatedData.developmentFee || 0)}`, 'success');
   };
 
+  // College Admin: Add a new subject / stream fee structure
+  const addFeeStructure = (newStreamData) => {
+    const cleanDept = sanitizeInput(newStreamData.department || '', 40);
+    const cleanCourse = sanitizeInput(newStreamData.courseName || cleanDept, 120);
+    if (!cleanDept) {
+      showToast('Please enter a subject or stream name.', 'error');
+      return null;
+    }
+
+    const exists = feeStructures.some(
+      f => f.department.toLowerCase() === cleanDept.toLowerCase()
+    );
+    if (exists) {
+      showToast(`"${cleanDept}" already exists in Fee Structure. Use Modify instead.`, 'error');
+      return null;
+    }
+
+    const tuition = Number(newStreamData.tuitionFee || 0);
+    const lab = Number(newStreamData.labLibraryFee || 0);
+    const exam = Number(newStreamData.examFee || 0);
+    const dev = Number(newStreamData.developmentFee || 0);
+    const total = tuition + lab + exam + dev;
+
+    const newFeeObj = {
+      id: `fee-${Date.now()}`,
+      department: cleanDept,
+      courseName: cleanCourse,
+      semester: Number(newStreamData.semester || 3),
+      tuitionFee: tuition,
+      labLibraryFee: lab,
+      examFee: exam,
+      developmentFee: dev,
+      totalFee: total,
+      dueDate: newStreamData.dueDate || '2026-12-15',
+      lateFeePerDay: Number(newStreamData.lateFeePerDay ?? 50)
+    };
+
+    setFeeStructures(prev => [...prev, newFeeObj]);
+    showToast(`Added "${cleanDept}" to Fee Structure! Total: ₹${total.toLocaleString('en-IN')}`, 'success');
+    return newFeeObj;
+  };
+
   // Student & Parent: Pay fees online
   const payStudentFees = ({ rollNo, amount, paymentMethod = 'UPI', termTitle = 'Semester 3 Tuition & Exam Fees' }) => {
     const newReceipt = {
@@ -759,6 +801,7 @@ export function AppProvider({ children }) {
         // Fee Structure & Online Payment
         feeStructures,
         updateFeeStructure,
+        addFeeStructure,
         payStudentFees
       }}
     >
