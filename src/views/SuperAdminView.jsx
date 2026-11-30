@@ -41,18 +41,23 @@ export default function SuperAdminView() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            Campus One Enterprise Network
-          </h1>
-          <p className="mt-1 text-sm text-slate-500 max-w-2xl">
-            Onboard universities, manage institutional licenses, and monitor multi-tenant campus operations.
-          </p>
+      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+            <Building2 className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+              Campus One Enterprise Network
+            </h1>
+            <p className="mt-1 text-sm text-slate-500 max-w-2xl">
+              Onboard universities, manage institutional licenses, and monitor multi-tenant campus operations.
+            </p>
+          </div>
         </div>
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-semibold text-white transition-colors btn-press shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold text-white shadow-sm shadow-indigo-600/15 transition-colors btn-press shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Onboard New College</span>
@@ -61,48 +66,48 @@ export default function SuperAdminView() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Active Colleges</p>
             <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{approvedCount}</h3>
-            <p className="text-xs text-emerald-600 font-medium mt-1 flex items-center gap-1">
+            <p className="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
               <TrendingUp className="w-3.5 h-3.5" /> 100% renewal rate
             </p>
           </div>
-          <div className="p-2.5 bg-slate-100 text-slate-700 rounded-lg">
+          <div className="p-2.5 bg-indigo-50/80 ring-1 ring-inset ring-indigo-200/60 text-indigo-600 rounded-xl">
             <Building2 className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Pending Approvals</p>
             <h3 className="text-2xl font-bold text-amber-600 mt-1 tabular-nums">{pendingCount}</h3>
-            <p className="text-xs text-slate-500 mt-1">Institutes awaiting review</p>
+            <p className="text-xs text-slate-500 mt-1.5">Institutes awaiting review</p>
           </div>
-          <div className="p-2.5 bg-amber-50 text-amber-600 rounded-lg">
+          <div className="p-2.5 bg-amber-50/80 ring-1 ring-inset ring-amber-200/60 text-amber-600 rounded-xl">
             <Clock className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Total Enrolled Students</p>
             <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{totalStudents.toLocaleString()}</h3>
-            <p className="text-xs text-slate-500 mt-1">Across all campuses</p>
+            <p className="text-xs text-slate-500 mt-1.5">Across all campuses</p>
           </div>
-          <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-lg">
+          <div className="p-2.5 bg-blue-50/80 ring-1 ring-inset ring-blue-200/60 text-blue-600 rounded-xl">
             <GraduationCap className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-slate-500">Active Faculty</p>
             <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{totalFaculty.toLocaleString()}</h3>
-            <p className="text-xs text-slate-500 mt-1">Professors & HODs</p>
+            <p className="text-xs text-slate-500 mt-1.5">Professors & HODs</p>
           </div>
-          <div className="p-2.5 bg-slate-100 text-slate-700 rounded-lg">
+          <div className="p-2.5 bg-emerald-50/80 ring-1 ring-inset ring-emerald-200/60 text-emerald-600 rounded-xl">
             <Users className="w-5 h-5" />
           </div>
         </div>

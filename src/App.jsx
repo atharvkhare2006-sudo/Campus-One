@@ -15,7 +15,7 @@ function DashboardContent() {
   const { currentRole } = useApp();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#f6f8fb] bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] flex flex-col">
       {/* 1-Click Role Switcher for seamless presentations and testing */}
       <RoleSwitcher />
 

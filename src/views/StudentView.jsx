@@ -78,24 +78,35 @@ export default function StudentView() {
   return (
     <div className="space-y-6">
       {/* Student Header */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            {activeStudent?.name || 'Student'}
-          </h1>
-          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
-            {activeStudent?.department || 'BCA'} {activeStudent?.semester ? `Sem ${activeStudent.semester}` : '3rd Sem'} (Sec {activeStudent?.section || 'A'}) • Roll No: <span className="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">{activeStudent?.enrollmentNo || '0103CA231045'}</span> • Attendance: <strong className="text-emerald-700 font-semibold tabular-nums">{activeStudent?.attendance || '88%'}</strong> • {currentCollege?.name || 'AITM Bhopal'}
-          </p>
+      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+              {activeStudent?.name || 'Student'}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
+              <span>{activeStudent?.department || 'BCA'} {activeStudent?.semester ? `Sem ${activeStudent.semester}` : '3rd Sem'} (Sec {activeStudent?.section || 'A'})</span>
+              <span className="text-slate-300">•</span>
+              <span className="font-mono font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">{activeStudent?.enrollmentNo || '0103CA231045'}</span>
+              <span className="text-slate-300">•</span>
+              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold tabular-nums">Attendance: {activeStudent?.attendance || '88%'}</span>
+              <span className="text-slate-300">•</span>
+              <span>{currentCollege?.name || 'AITM Bhopal'}</span>
+            </div>
+          </div>
         </div>
 
         {/* Tab Switcher Pills */}
-        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-900/60 backdrop-blur-md rounded-2xl border border-white/10 self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80 self-start md:self-auto">
           <button
             onClick={() => setActiveTab('notes')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === 'notes'
-                ? 'bg-emerald-500 text-white shadow-md shadow-emerald-500/30'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
@@ -103,10 +114,10 @@ export default function StudentView() {
           </button>
           <button
             onClick={() => setActiveTab('attendance')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === 'attendance'
-                ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -114,21 +125,21 @@ export default function StudentView() {
           </button>
           <button
             onClick={() => setActiveTab('viva')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === 'viva'
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Mic className="w-3.5 h-3.5 text-emerald-300" />
+            <Mic className="w-3.5 h-3.5 text-indigo-600" />
             AI Viva Arena
           </button>
           <button
             onClick={() => setActiveTab('fees')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === 'fees'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
@@ -136,10 +147,10 @@ export default function StudentView() {
           </button>
           <button
             onClick={() => setActiveTab('events')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === 'events'
-                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -147,10 +158,10 @@ export default function StudentView() {
           </button>
           <button
             onClick={() => setActiveTab('circulars')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               activeTab === 'circulars'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Bell className="w-3.5 h-3.5" />

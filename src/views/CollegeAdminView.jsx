@@ -50,19 +50,29 @@ export default function CollegeAdminView() {
   return (
     <div className="space-y-6">
       {/* College Admin Header */}
-      <div className="bg-white rounded-2xl px-6 py-5 border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            {activeCollege?.name}
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Campus Code: <strong className="text-slate-800">{activeCollege?.code}</strong> • City: {activeCollege?.city} • License Tier: <span className="font-semibold text-indigo-600">{activeCollege?.plan}</span> • Admin: <strong className="text-slate-700">{activeCollege?.adminName || 'College Administrator'}</strong>
-          </p>
+      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl px-6 py-5 border border-slate-200/90 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/70 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+            <Building2 className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+              {activeCollege?.name}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
+              <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">Code: {activeCollege?.code}</span>
+              <span>{activeCollege?.city}</span>
+              <span className="text-slate-300">•</span>
+              <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-medium">{activeCollege?.plan}</span>
+              <span className="text-slate-300">•</span>
+              <span>Admin: <strong className="text-slate-700 font-medium">{activeCollege?.adminName || 'College Administrator'}</strong></span>
+            </div>
+          </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsAddFacultyModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors btn-press"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm shadow-indigo-600/15 transition-colors btn-press"
           >
             <Plus className="w-4 h-4" />
             Add Faculty Member
@@ -72,25 +82,27 @@ export default function CollegeAdminView() {
 
       {/* Stats Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150">
           <p className="text-xs font-medium text-slate-500">Total Departments</p>
           <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{departments.length}</h3>
-          <p className="text-xs text-slate-500 mt-1">BCA, B.Tech, MCA, BBA</p>
+          <p className="text-xs text-slate-500 mt-1.5">BCA, B.Tech, MCA, BBA</p>
         </div>
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150">
           <p className="text-xs font-medium text-slate-500">Teaching Faculty</p>
           <h3 className="text-2xl font-bold text-indigo-600 mt-1 tabular-nums">{faculty.length}</h3>
-          <p className="text-xs text-emerald-600 font-medium mt-1">All verified credentials</p>
+          <p className="text-xs text-emerald-600 font-medium mt-1.5">All verified credentials</p>
         </div>
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150">
           <p className="text-xs font-medium text-slate-500">Active Students</p>
           <h3 className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{activeCollege?.studentsCount || 2450}</h3>
-          <p className="text-xs text-slate-500 mt-1">Across all semesters</p>
+          <p className="text-xs text-slate-500 mt-1.5">Across all semesters</p>
         </div>
-        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/90 shadow-[0_1px_2px_0_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-sm transition-all duration-150">
           <p className="text-xs font-medium text-slate-500">Fee Collection Status</p>
           <h3 className="text-2xl font-bold text-emerald-600 mt-1 tabular-nums">92.4%</h3>
-          <p className="text-xs text-slate-500 mt-1">Autumn Semester 2026</p>
+          <div className="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+            <div className="h-full bg-emerald-500 rounded-full" style={{ width: '92.4%' }} />
+          </div>
         </div>
       </div>
 

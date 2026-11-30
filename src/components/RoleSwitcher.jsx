@@ -56,7 +56,7 @@ export default function RoleSwitcher() {
                 onClick={() => switchRole(r.id)}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-colors whitespace-nowrap btn-press ${
                   isActive
-                    ? 'bg-white/12 text-white border border-white/15 shadow-xs'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'
                 }`}
               >

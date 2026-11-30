@@ -73,7 +73,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-indigo-600 ring-1 ring-inset ring-white/20 shadow-sm shadow-indigo-600/20 flex items-center justify-center text-white shrink-0">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div className="shrink-0">

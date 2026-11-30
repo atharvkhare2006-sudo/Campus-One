@@ -41,19 +41,28 @@ export default function FacultyView() {
   return (
     <div className="space-y-6">
       {/* Faculty Header */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            Welcome, {activeFaculty?.name || 'Faculty Member'}
-          </h1>
-          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
-            {activeFaculty?.designation || 'Faculty Member'} • Department of {activeFaculty?.department || 'Computer Applications'} • ID: <span className="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">{activeFaculty?.loginId || 'FAC-BCA-101'}</span>
-          </p>
+      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/70 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+              Welcome, {activeFaculty?.name || 'Faculty Member'}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
+              <span>{activeFaculty?.designation || 'Faculty Member'}</span>
+              <span className="text-slate-300">•</span>
+              <span>Dept. of {activeFaculty?.department || 'Computer Applications'}</span>
+              <span className="text-slate-300">•</span>
+              <span className="font-mono font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">{activeFaculty?.loginId || 'FAC-BCA-101'}</span>
+            </div>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setIsAttendanceOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 font-semibold text-white transition-colors text-xs btn-press"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 font-semibold text-white shadow-sm shadow-indigo-600/15 transition-colors text-xs btn-press"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             Take Attendance

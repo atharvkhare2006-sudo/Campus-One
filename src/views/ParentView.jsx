@@ -108,14 +108,23 @@ export default function ParentView() {
   return (
     <div className="space-y-6">
       {/* Parent Header */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
-            {guardianName}
-          </h1>
-          <p className="text-xs text-slate-500 mt-1 max-w-xl">
-            Ward: <strong className="text-slate-800 font-semibold">{wardData.name}</strong> • Roll No: <span className="font-mono font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">{wardData.rollNo}</span> • {wardData.course} (Sem {wardData.semester}) • {currentCollege?.name || 'AITM Bhopal'}
-          </p>
+      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+            <Users className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+              {guardianName}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
+              <span>Ward: <strong className="text-slate-800 font-medium">{wardData.name}</strong></span>
+              <span className="text-slate-300">•</span>
+              <span className="font-mono font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">{wardData.rollNo}</span>
+              <span className="text-slate-300">•</span>
+              <span>{wardData.course} (Sem {wardData.semester})</span>
+            </div>
+          </div>
         </div>
 
         {/* Navigation Tabs */}
