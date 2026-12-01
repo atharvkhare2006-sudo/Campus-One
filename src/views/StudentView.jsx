@@ -68,6 +68,71 @@ export default function StudentView() {
   const [enteredCode, setEnteredCode] = useState('');
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
 
+  const handleDownloadNotePdf = (note) => {
+    const safeBase = (note.title || 'Campus_One_Notes').replace(/[^a-zA-Z0-9 _-]/g, '').trim() || 'Campus_One_Notes';
+    const fileName = note.fileName || `${safeBase}.pdf`;
+
+    if (note.fileDataUrl) {
+      const link = document.createElement('a');
+      link.href = note.fileDataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Downloading "${fileName}"...`, 'success');
+      return;
+    }
+
+    // Generate a valid minimal PDF 1.4 Blob for pre-seeded notes
+    const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+    const lines = [
+      `Campus One OS - Study Material`,
+      `Title: ${note.title}`,
+      `Subject: ${note.subject} | ${note.unit} | Sem ${note.semester}`,
+      `Uploaded By: ${note.uploadedBy} (${note.date})`,
+      `------------------------------------------------------------`,
+      ...(note.contentPreview || note.description || '').match(/.{1,78}(\s|$)/g) || []
+    ];
+    const textOps = lines
+      .slice(0, 28)
+      .map((ln, idx) => `BT /F1 ${idx === 0 ? 15 : 11} Tf 50 ${760 - idx * 22} Td (${esc(ln.trim())}) Tj ET`)
+      .join('\n');
+
+    const pdfBody = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length ${textOps.length} >>
+stream
+${textOps}
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000400 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+470
+%%EOF`;
+
+    const blob = new Blob([pdfBody], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName.endsWith('.pdf') ? fileName : `${safeBase}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`Downloaded "${link.download}"!`, 'success');
+  };
+
   const handleVerifyPresence = (e) => {
     e.preventDefault();
     if (!enteredCode.trim()) return;
@@ -284,10 +349,7 @@ export default function StudentView() {
                       Read
                     </button>
                     <button
-                      onClick={() => {
-                        showToast(`Preparing "${note.title}.pdf" for download...`, 'info');
-                        setTimeout(() => showToast(`"${note.title}.pdf" downloaded successfully!`, 'success'), 1200);
-                      }}
+                      onClick={() => handleDownloadNotePdf(note)}
                       className="px-3 py-1.5 font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition-all flex items-center gap-1 text-xs"
                     >
                       <Download className="w-3.5 h-3.5" />

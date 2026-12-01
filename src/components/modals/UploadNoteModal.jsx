@@ -1,18 +1,67 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
-import { X, Upload, FileText, Check } from 'lucide-react';
+import { X, Upload, FileText, Check, Trash2 } from 'lucide-react';
 
 export default function UploadNoteModal({ isOpen, onClose }) {
-  const { uploadNote, subjects } = useApp();
+  const { uploadNote, subjects, showToast } = useApp();
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState(subjects[0]?.name || 'Database Management Systems (DBMS)');
   const [semester, setSemester] = useState('3');
   const [unit, setUnit] = useState('Unit 1');
   const [description, setDescription] = useState('');
   const [contentPreview, setContentPreview] = useState('');
-  const [fileSelected, setFileSelected] = useState(false);
+  const [attachedFile, setAttachedFile] = useState(null);
+  const fileInputRef = useRef(null);
 
   if (!isOpen) return null;
+
+  const processSelectedFile = (file) => {
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) {
+      showToast('File size must be under 25 MB.', 'error');
+      return;
+    }
+
+    const sizeLabel = file.size > 1024 * 1024
+      ? `${(file.size / (1024 * 1024)).toFixed(2)} MB`
+      : `${Math.max(1, Math.round(file.size / 1024))} KB`;
+
+    const ext = file.name.split('.').pop()?.toLowerCase() || 'pdf';
+
+    // Store Data URL for files up to 5 MB so students can download directly
+    if (file.size <= 5 * 1024 * 1024) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setAttachedFile({
+          name: file.name,
+          size: sizeLabel,
+          ext,
+          dataUrl: String(ev.target?.result || '')
+        });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setAttachedFile({
+        name: file.name,
+        size: sizeLabel,
+        ext,
+        dataUrl: ''
+      });
+    }
+
+    if (!title.trim()) {
+      setTitle(file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' '));
+    }
+  };
+
+  const handleFileChange = (e) => {
+    processSelectedFile(e.target.files?.[0]);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    processSelectedFile(e.dataTransfer?.files?.[0]);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -25,15 +74,18 @@ export default function UploadNoteModal({ isOpen, onClose }) {
       unit,
       description: description || `Lecture notes and exam reference materials for ${unit} of ${subject}.`,
       contentPreview: contentPreview || `Key concepts, summary and solved questions for ${title}. Prepared for BCA Semester ${semester}.`,
-      fileType: 'pdf',
-      fileSize: `${(Math.random() * 3 + 1.5).toFixed(1)} MB`
+      fileType: attachedFile?.ext || 'pdf',
+      fileName: attachedFile?.name || `${title}.pdf`,
+      fileSize: attachedFile?.size || '2.1 MB',
+      fileDataUrl: attachedFile?.dataUrl || ''
     });
 
     // Reset and close
     setTitle('');
     setDescription('');
     setContentPreview('');
-    setFileSelected(false);
+    setAttachedFile(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
     onClose();
   };
 
@@ -153,23 +205,64 @@ export default function UploadNoteModal({ isOpen, onClose }) {
             />
           </div>
 
-          {/* Simulated File Dropzone */}
+          {/* Real Device File Picker & Dropzone */}
           <div
-            onClick={() => setFileSelected(true)}
-            className={`border-2 border-dashed rounded-xl p-4 text-center cursor-pointer transition-colors ${
-              fileSelected ? 'border-emerald-400 bg-emerald-50/50' : 'border-slate-200 hover:border-indigo-400 bg-slate-50/50'
+            onClick={() => !attachedFile && fileInputRef.current?.click()}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={handleDrop}
+            className={`border-2 border-dashed rounded-xl p-4 text-center transition-colors ${
+              attachedFile
+                ? 'border-emerald-400 bg-emerald-50/50'
+                : 'border-slate-200 hover:border-indigo-400 bg-slate-50/50 cursor-pointer'
             }`}
           >
-            {fileSelected ? (
-              <div className="flex items-center justify-center gap-2 text-emerald-700 font-medium text-sm">
-                <Check className="w-5 h-5 text-emerald-600" />
-                <span>PDF Document attached: <strong>{title || 'Lecture_Notes.pdf'}</strong> (Ready to publish)</span>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+            {attachedFile ? (
+              <div className="flex items-center justify-between gap-2 text-emerald-800 text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span className="truncate font-semibold">
+                    {attachedFile.name} <span className="text-emerald-600 font-normal">({attachedFile.size})</span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      fileInputRef.current?.click();
+                    }}
+                    className="px-2 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-100 font-semibold"
+                  >
+                    Change
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setAttachedFile(null);
+                      if (fileInputRef.current) fileInputRef.current.value = '';
+                    }}
+                    className="p-1 rounded-lg text-rose-600 hover:bg-rose-50"
+                    title="Remove file"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="space-y-1">
                 <FileText className="w-6 h-6 mx-auto text-slate-400" />
-                <p className="text-xs text-slate-600 font-medium">Click or drag PDF / PPT / Word file to attach</p>
-                <p className="text-[11px] text-slate-400">PDF, DOCX, PPTX up to 25 MB</p>
+                <p className="text-xs text-slate-600 font-medium">
+                  Click or drag & drop a file from your device
+                </p>
+                <p className="text-[11px] text-slate-400">PDF, DOCX, PPTX, TXT, Images up to 25 MB</p>
               </div>
             )}
           </div>
