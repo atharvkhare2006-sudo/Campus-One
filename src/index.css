@@ -66,54 +66,114 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* ─── Glassy Login V3 — 45° Chamfered Liquid Card & Entrance Ripple ─── */
-.chamfer-glass-card {
+/* ─── Glassy Login V3 — 45° Chamfered Liquid Card & Corner-Merge Unfold ─── */
+.chamfer-glass-shell {
   clip-path: polygon(
-    28px 0%,
+    30px 0%,
     100% 0%,
-    100% calc(100% - 28px),
-    calc(100% - 28px) 100%,
+    100% calc(100% - 30px),
+    calc(100% - 30px) 100%,
     0% 100%,
-    0% 28px
+    0% 30px
   );
-  background: linear-gradient(145deg, rgba(14, 40, 33, 0.86) 0%, rgba(10, 31, 25, 0.92) 100%);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: linear-gradient(135deg, rgba(139, 224, 186, 0.55) 0%, rgba(52, 168, 124, 0.2) 50%, rgba(242, 159, 116, 0.45) 100%);
+  padding: 1.5px;
   box-shadow:
-    0 24px 60px -12px rgba(7, 22, 18, 0.65),
-    inset 0 1px 0 rgba(139, 224, 186, 0.25);
+    0 28px 70px -12px rgba(4, 18, 14, 0.85),
+    0 0 40px -8px rgba(62, 232, 216, 0.28);
 }
 
-@keyframes loginEntrance {
+.chamfer-glass-card {
+  clip-path: polygon(
+    29px 0%,
+    100% 0%,
+    100% calc(100% - 29px),
+    calc(100% - 29px) 100%,
+    0% 100%,
+    0% 29px
+  );
+  background:
+    radial-gradient(circle at 18% 12%, rgba(62, 232, 216, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 88%, rgba(242, 159, 116, 0.12) 0%, transparent 45%),
+    linear-gradient(155deg, rgba(14, 40, 33, 0.82) 0%, rgba(7, 22, 18, 0.92) 100%);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+@keyframes splashIn {
+  0% { opacity: 0; transform: scale(0.92); filter: blur(8px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes cardUnfold {
   0% {
     opacity: 0;
-    transform: translateY(18px) scale(0.96);
-    filter: blur(6px);
+    transform: scale(0.18);
+    filter: blur(10px);
+  }
+  45% {
+    opacity: 1;
+    filter: blur(2px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
     filter: blur(0);
+  }
+}
+
+@keyframes cornerTLUnfold {
+  0% {
+    opacity: 0.95;
+    transform: translate(170px, 195px) scale(1.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes cornerBRUnfold {
+  0% {
+    opacity: 0.95;
+    transform: translate(-170px, -195px) scale(1.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
   }
 }
 
 @keyframes radialRipple {
   0% {
-    opacity: 0.75;
-    transform: scale(0.2);
+    opacity: 0.8;
+    transform: scale(0.15);
   }
   100% {
     opacity: 0;
-    transform: scale(2.2);
+    transform: scale(2.6);
   }
 }
 
-.animate-loginEntrance {
-  animation: loginEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+.animate-splashIn {
+  animation: splashIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cardUnfold {
+  animation: cardUnfold 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cornerTLUnfold {
+  animation: cornerTLUnfold 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cornerBRUnfold {
+  animation: cornerBRUnfold 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-radialRipple {
-  animation: radialRipple 0.65s ease-out forwards;
+  animation: radialRipple 0.7s ease-out forwards;
 }
 
 /* ─── Custom Scrollbars ─── */
