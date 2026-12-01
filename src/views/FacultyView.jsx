@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import {
   BookOpen,
@@ -24,7 +24,7 @@ import AddStudentModal from '../components/modals/AddStudentModal';
 import GenerateExamPaperModal from '../components/modals/GenerateExamPaperModal';
 
 export default function FacultyView() {
-  const { notes, deleteNote, events, subjects, activeAttendanceSession, students, faculty, authenticatedSessions } = useApp();
+  const { notes, deleteNote, events, subjects, activeAttendanceSession, students, faculty, authenticatedSessions, portalAction } = useApp();
   const activeFaculty = authenticatedSessions?.faculty || faculty[0];
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [isEventOpen, setIsEventOpen] = useState(false);
@@ -33,6 +33,15 @@ export default function FacultyView() {
   const [isExamPaperOpen, setIsExamPaperOpen] = useState(false);
   const [selectedNote, setSelectedNote] = useState(null);
   const [selectedSubjectFilter, setSelectedSubjectFilter] = useState('all');
+
+  useEffect(() => {
+    if (!portalAction?.action) return;
+    if (portalAction.action === 'fac_attendance') setIsAttendanceOpen(true);
+    else if (portalAction.action === 'fac_enroll') setIsAddStudentOpen(true);
+    else if (portalAction.action === 'fac_exam') setIsExamPaperOpen(true);
+    else if (portalAction.action === 'fac_upload') setIsUploadOpen(true);
+    else if (portalAction.action === 'fac_event') setIsEventOpen(true);
+  }, [portalAction]);
 
   const filteredNotes = notes.filter(
     (n) => selectedSubjectFilter === 'all' || n.subject === selectedSubjectFilter

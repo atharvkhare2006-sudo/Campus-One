@@ -131,6 +131,7 @@ export function AppProvider({ children }) {
 
   const [selectedCollegeId, setSelectedCollegeId] = useState('col-1');
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [portalAction, setPortalAction] = useState(null);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
   const loginAttemptsRef = useRef({ count: 0, lockedUntil: 0 });
@@ -807,6 +808,9 @@ export function AppProvider({ children }) {
         studentMarkAttendance,
         activeTab,
         setActiveTab,
+        portalAction,
+        setPortalAction,
+        triggerPortalAction: (action) => setPortalAction({ action, ts: Date.now() }),
         toast,
         showToast,
         dismissToast,

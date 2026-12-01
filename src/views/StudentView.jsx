@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import {
   BookOpen,
@@ -39,12 +39,28 @@ export default function StudentView() {
     students,
     authenticatedSessions,
     feeStructures,
-    showToast
+    showToast,
+    portalAction
   } = useApp();
 
   const activeStudent = authenticatedSessions?.student || students[0];
 
   const [activeTab, setActiveTab] = useState('notes'); // 'notes' | 'attendance' | 'viva' | 'fees' | 'events' | 'circulars'
+
+  useEffect(() => {
+    if (!portalAction?.action) return;
+    const map = {
+      stu_notes: 'notes',
+      stu_attendance: 'attendance',
+      stu_viva: 'viva',
+      stu_fees: 'fees',
+      stu_events: 'events',
+      stu_circulars: 'circulars'
+    };
+    if (map[portalAction.action]) {
+      setActiveTab(map[portalAction.action]);
+    }
+  }, [portalAction]);
   const [selectedSubject, setSelectedSubject] = useState('all');
   const [selectedSemester, setSelectedSemester] = useState('3');
   const [searchQuery, setSearchQuery] = useState('');

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import {
   Building2,
@@ -17,9 +17,20 @@ import NAACAccreditationRadar from '../components/NAACAccreditationRadar';
 import FeeStructureManager from '../components/FeeStructureManager';
 
 export default function CollegeAdminView() {
-  const { currentCollege, faculty, departments, toggleFacultyStatus, announcements, createAnnouncement, authenticatedSessions } = useApp();
+  const { currentCollege, faculty, departments, toggleFacultyStatus, announcements, createAnnouncement, authenticatedSessions, portalAction } = useApp();
   const activeCollege = authenticatedSessions?.college_admin || currentCollege;
   const [isAddFacultyModalOpen, setIsAddFacultyModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!portalAction?.action) return;
+    if (portalAction.action === 'ca_add_faculty') setIsAddFacultyModalOpen(true);
+    else if (portalAction.action === 'ca_overview') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (portalAction.action === 'ca_fees') {
+      document.getElementById('ca-fees-section')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (portalAction.action === 'ca_notice') {
+      document.getElementById('ca-notice-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [portalAction]);
   const [searchFaculty, setSearchFaculty] = useState('');
   const [newNoticeTitle, setNewNoticeTitle] = useState('');
   const [newNoticeCategory, setNewNoticeCategory] = useState('Exam');
@@ -110,7 +121,9 @@ export default function CollegeAdminView() {
       <NAACAccreditationRadar />
 
       {/* Unique Enterprise Feature: Stream-Wise Fee Structure & Maintenance */}
-      <FeeStructureManager />
+      <div id="ca-fees-section">
+        <FeeStructureManager />
+      </div>
 
       {/* Main Grid: Faculty Directory & Broadcast Notice */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -191,7 +204,7 @@ export default function CollegeAdminView() {
         </div>
 
         {/* Right: College-Wide Circular Broadcast */}
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+        <div id="ca-notice-section" className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 space-y-4">
           <div className="flex items-center gap-2">
             <div className="p-2 bg-amber-50 text-amber-600 rounded-xl">
               <Bell className="w-5 h-5" />

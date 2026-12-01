@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import {
   Users,
@@ -35,7 +35,8 @@ export default function ParentView() {
     showToast,
     students,
     authenticatedSessions,
-    feeStructures
+    feeStructures,
+    portalAction
   } = useApp();
 
   const activeWard = authenticatedSessions?.parent?.ward || students[0];
@@ -54,6 +55,22 @@ export default function ParentView() {
 
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'attendance' | 'academics' | 'fees' | 'advisory' | 'leaves' | 'mentor'
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!portalAction?.action) return;
+    const map = {
+      par_overview: 'overview',
+      par_attendance: 'attendance',
+      par_academics: 'academics',
+      par_fees: 'fees',
+      par_advisory: 'advisory',
+      par_leaves: 'leaves',
+      par_mentor: 'mentor'
+    };
+    if (map[portalAction.action]) {
+      setActiveTab(map[portalAction.action]);
+    }
+  }, [portalAction]);
   
   // Leave form state
   const [leaveForm, setLeaveForm] = useState({
