@@ -12,7 +12,8 @@ import {
   Volume2,
   Send,
   Keyboard,
-  SkipForward
+  SkipForward,
+  KeyRound
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -146,6 +147,9 @@ export default function StudentVivaSimulator() {
   const [evaluation, setEvaluation] = useState(null);
   const [scoresHistory, setScoresHistory] = useState([]);
   const [completedViva, setCompletedViva] = useState(false);
+  const [geminiKey, setGeminiKey] = useState(() => localStorage.getItem('campus_one_gemini_key') || '');
+  const [showKeyInput, setShowKeyInput] = useState(false);
+  const [tempKey, setTempKey] = useState('');
 
   const recognitionRef = useRef(null);
   const transcriptRef = useRef('');
@@ -353,7 +357,7 @@ export default function StudentVivaSimulator() {
     };
   };
 
-  const handleVoiceOrTextTurn = (rawText) => {
+  const handleVoiceOrTextTurn = async (rawText) => {
     const clean = (rawText || '').trim();
     if (!clean) return;
 
@@ -362,26 +366,26 @@ export default function StudentVivaSimulator() {
     setTypedInput('');
     const lower = clean.toLowerCase();
 
-    // Natural conversational voice commands
-    if (/^(stop|end viva|quit|exit|bye)$/i.test(lower)) {
+    // Natural conversational voice commands (handles full sentences like "can you repeat this question?")
+    if (/^(stop|end viva|end call|quit|exit|bye|band karo)$/i.test(lower) || /\b(end the viva|stop the viva|stop call)\b/i.test(lower)) {
       setMessages(prev => [...prev, { sender: 'student', text: clean }]);
       endLiveConversation();
       return;
     }
 
-    if (lower.includes('repeat question') || lower === 'repeat') {
+    if (/\b(repeat|say again|say that again|pardon|didn't hear|did not hear|come again|dobara)\b/i.test(lower)) {
       setMessages(prev => [
         ...prev,
         { sender: 'student', text: clean },
-        { sender: 'examiner', text: `Sure, repeating the question: ${currentQuestion.q}` }
+        { sender: 'examiner', text: `Of course! Here is the question again: ${currentQuestion.q}` }
       ]);
       if (callActiveRef.current) {
-        speakAndThen(`Sure. ${currentQuestion.q}`, () => startListening());
+        speakAndThen(`Of course! Here is the question again: ${currentQuestion.q}`, () => startListening());
       }
       return;
     }
 
-    if (lower.includes('hint') || lower.includes('clue')) {
+    if (/\b(hint|clue|don't know|do not know|no idea|not sure|help me)\b/i.test(lower)) {
       setShowHint(true);
       setMessages(prev => [
         ...prev,
@@ -394,15 +398,108 @@ export default function StudentVivaSimulator() {
       return;
     }
 
-    if (evaluation && (lower.includes('next') || lower.includes('continue') || lower.includes('yes'))) {
+    if (/\b(next question|skip|another question|move on|agla)\b/i.test(lower) || (evaluation && /\b(next|continue|yes|ready)\b/i.test(lower))) {
       setMessages(prev => [...prev, { sender: 'student', text: clean }]);
       handleNextQuestion();
       return;
     }
 
-    // Standard Viva Answer Evaluation
+    if (/^(hi|hello|hey|yes|yeah|ok|okay|ready|haan|ji)$/i.test(lower)) {
+      setMessages(prev => [
+        ...prev,
+        { sender: 'student', text: clean },
+        { sender: 'examiner', text: `I'm listening! Go ahead and answer: ${currentQuestion.q}` }
+      ]);
+      if (callActiveRef.current) {
+        speakAndThen(`I'm listening. Whenever you're ready, go ahead with your answer.`, () => startListening());
+      }
+      return;
+    }
+
+    // Standard Viva Answer Evaluation (Uses Gemini 3.8 Flash if API Key is connected, else local engine)
     setMessages(prev => [...prev, { sender: 'student', text: clean }]);
     setCallState('evaluating');
+
+    if (geminiKey.trim()) {
+      try {
+        const prompt = `You are a live, conversational University Viva Voce Examiner.
+Current Topic: ${activeTopic.name}
+Current Question: "${currentQuestion.q}"
+Model Answer Reference: "${currentQuestion.modelAnswer}"
+Student just said: "${clean}"
+
+If the student is asking a conversational question (e.g., asking to repeat, clarify a term, or asking for a hint), set "action": "chat" and reply naturally WITHOUT grading.
+If the student is answering the viva question, set "action": "evaluate", grade strictly and accurately from 0 to 10 based on how well their answer matches the actual question, and return JSON ONLY:
+{"action":"evaluate"|"chat","reply":"concise spoken examiner response (max 2 sentences)","score":number,"accuracy":"XX% Technical Accuracy","matched":["concept1"],"missing":["concept2"]}`;
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(geminiKey.trim())}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+            })
+          }
+        );
+
+        if (res.ok) {
+          const data = await res.json();
+          const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+          const parsed = JSON.parse(rawJson);
+
+          if (parsed.action === 'chat') {
+            const chatReply = parsed.reply || currentQuestion.q;
+            setMessages(prev => [...prev, { sender: 'examiner', text: chatReply }]);
+            if (callActiveRef.current) {
+              speakAndThen(chatReply, () => startListening());
+            } else {
+              setCallState('idle');
+            }
+            return;
+          }
+
+          const gScore = Number(parsed.score ?? 0);
+          const gAcc = parsed.accuracy || `${Math.round(gScore * 10)}% Technical Accuracy`;
+          const gMatched = Array.isArray(parsed.matched) ? parsed.matched : [];
+          const gMissing = Array.isArray(parsed.missing) ? parsed.missing : [];
+          const gReply = parsed.reply || 'Evaluated by Gemini Examiner.';
+
+          setEvaluation({
+            score: gScore,
+            accuracy: gAcc,
+            matched: gMatched,
+            missing: gMissing,
+            feedback: gReply,
+            modelAnswer: currentQuestion.modelAnswer
+          });
+          setScoresHistory(prev => [...prev, gScore]);
+          setMessages(prev => [
+            ...prev,
+            {
+              sender: 'examiner',
+              text: `Score: ${gScore}/10 (${gAcc}). ${gReply}`,
+              matched: gMatched,
+              missing: gMissing
+            }
+          ]);
+
+          const hasMore = currentQIndex + 1 < activeTopic.questions.length;
+          if (callActiveRef.current) {
+            speakAndThen(`You scored ${gScore} out of 10. ${gReply} ${hasMore ? 'Say next question to continue.' : ''}`, () => {
+              if (hasMore) startListening();
+              else setCallState('idle');
+            });
+          } else {
+            setCallState('idle');
+          }
+          return;
+        }
+      } catch (_) {
+        // Fallback smoothly to local concept evaluator
+      }
+    }
 
     setTimeout(() => {
       const result = evaluateVivaAnswer(clean, currentQuestion);
@@ -524,7 +621,23 @@ export default function StudentVivaSimulator() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setTempKey(geminiKey);
+              setShowKeyInput(!showKeyInput);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+              geminiKey
+                ? 'bg-[#D8F3E5] border-[#34A87C]/40 text-[#0E2821]'
+                : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+            }`}
+            title="Connect your Gemini API Key for live Gemini 3.8 Flash responses"
+          >
+            <KeyRound className="w-3.5 h-3.5" />
+            {geminiKey ? 'Gemini Connected' : 'Connect Gemini'}
+          </button>
           <select
             value={selectedTopicId}
             onChange={(e) => {
@@ -539,6 +652,47 @@ export default function StudentVivaSimulator() {
           </select>
         </div>
       </div>
+
+      {showKeyInput && (
+        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-2 animate-fadeIn">
+          <input
+            type="password"
+            value={tempKey}
+            onChange={(e) => setTempKey(e.target.value)}
+            placeholder="Paste your Gemini API Key (stored locally in browser only)..."
+            className="flex-1 w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#34A87C]"
+          />
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.setItem('campus_one_gemini_key', tempKey.trim());
+                setGeminiKey(tempKey.trim());
+                setShowKeyInput(false);
+                showToast(tempKey.trim() ? 'Gemini 3.8 Flash connected!' : 'Gemini key cleared.', 'success');
+              }}
+              className="px-3.5 py-2 rounded-lg bg-[#0E2821] text-white text-xs font-semibold"
+            >
+              Save Key
+            </button>
+            {geminiKey && (
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem('campus_one_gemini_key');
+                  setGeminiKey('');
+                  setTempKey('');
+                  setShowKeyInput(false);
+                  showToast('Switched back to built-in Viva engine.', 'info');
+                }}
+                className="px-3 py-2 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold"
+              >
+                Disconnect
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {completedViva ? (
         <div className="p-8 text-center bg-[#0E2821] text-white rounded-2xl space-y-4 animate-fadeIn">
