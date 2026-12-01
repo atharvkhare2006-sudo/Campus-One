@@ -12,15 +12,20 @@ import {
 } from 'lucide-react';
 
 export default function RoleSwitcher() {
-  const { currentRole, switchRole, authenticatedSessions, resetDemoData } = useApp();
+  const { currentRole, signedInRole, switchRole, authenticatedSessions, resetDemoData, signOutToLogin } = useApp();
 
-  const roles = [
+  const allRoles = [
     { id: 'super_admin', label: 'Super Admin', icon: <Shield className="w-5 h-5" /> },
     { id: 'college_admin', label: 'College Admin', icon: <Building2 className="w-5 h-5" /> },
     { id: 'faculty', label: 'Faculty', icon: <GraduationCap className="w-5 h-5" /> },
     { id: 'student', label: 'Student', icon: <UserCheck className="w-5 h-5" /> },
     { id: 'parent', label: 'Parent Admin', icon: <Users className="w-5 h-5" /> }
   ];
+
+  // Strict Role Isolation: non-Super-Admin users only see their own portal in the rail
+  const roles = signedInRole && signedInRole !== 'super_admin'
+    ? allRoles.filter(r => r.id === signedInRole)
+    : allRoles;
 
   return (
     <>
@@ -31,9 +36,9 @@ export default function RoleSwitcher() {
       >
         {/* Top Geometric Brand Mark */}
         <button
-          onClick={() => switchRole('super_admin')}
+          onClick={() => (signedInRole === 'super_admin' ? switchRole('super_admin') : signOutToLogin())}
           className="w-11 h-11 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 flex items-center justify-center text-[#8BE0BA] font-black text-base tracking-tighter transition-colors"
-          title="Campus One OS"
+          title={signedInRole === 'super_admin' ? 'Campus One OS' : 'Return to Login Page'}
         >
           //
         </button>

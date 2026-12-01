@@ -99,6 +99,10 @@ export function AppProvider({ children }) {
     return localStorage.getItem('campus_one_logged_in') === 'true';
   });
 
+  const [signedInRole, setSignedInRole] = useState(() => {
+    return localStorage.getItem('campus_one_signed_in_role') || null;
+  });
+
   // Strict Institutional Session Gatekeeper
   const [authenticatedSessions, setAuthenticatedSessions] = useState(() => {
     const saved = localStorage.getItem('campus_one_sessions');
@@ -135,6 +139,14 @@ export function AppProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('campus_one_logged_in', isLoggedIn ? 'true' : 'false');
   }, [isLoggedIn]);
+
+  useEffect(() => {
+    if (signedInRole) {
+      localStorage.setItem('campus_one_signed_in_role', signedInRole);
+    } else {
+      localStorage.removeItem('campus_one_signed_in_role');
+    }
+  }, [signedInRole]);
 
   // Sync to local storage
   useEffect(() => {
@@ -336,17 +348,23 @@ export function AppProvider({ children }) {
   // Logout / Lock a role portal
   const logoutRole = (role) => {
     setAuthenticatedSessions(prev => ({ ...prev, [role]: null }));
+    setSignedInRole(null);
     setIsLoggedIn(false);
     showToast(`Signed out of ${role.replace('_', ' ')} portal.`, 'info');
   };
 
   const signOutToLogin = () => {
+    setSignedInRole(null);
     setIsLoggedIn(false);
     showToast('Returned to Campus One Login Page.', 'info');
   };
 
-  // Gatekeeper Role Switcher: If not authenticated, open login pop-up modal immediately!
+  // Gatekeeper Role Switcher: Enforce strict isolation when signed in as a specific non-super_admin role
   const requestRoleAccess = (role) => {
+    if (signedInRole && signedInRole !== 'super_admin' && role !== signedInRole) {
+      showToast('Access restricted: Sign out first to switch to a different portal.', 'error');
+      return;
+    }
     setCurrentRole(role);
     setActiveTab('dashboard');
     if (role !== 'super_admin' && (!authenticatedSessions || !authenticatedSessions[role])) {
@@ -470,6 +488,7 @@ export function AppProvider({ children }) {
 
     const recordSuccess = () => {
       loginAttemptsRef.current = { count: 0, lockedUntil: 0 };
+      setSignedInRole(role);
       setIsLoggedIn(true);
     };
 
@@ -794,6 +813,7 @@ export function AppProvider({ children }) {
         sanitizeInput,
         // Authentication & Session Gatekeeper
         isLoggedIn,
+        signedInRole,
         signOutToLogin,
         authenticatedSessions,
         loginModalConfig,
