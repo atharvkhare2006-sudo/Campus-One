@@ -4,14 +4,17 @@
 
 @layer base {
   :root {
-    --surface-canvas: #f8fafc;
-    --surface-card: #ffffff;
-    --border-subtle: #e2e8f0;
-    --accent-primary: #4f46e5;
+    --v22-canvas: #F4F6F5;
+    --v22-forest: #0E2821;
+    --v22-forest-mid: #14362D;
+    --v22-mint: #34A87C;
+    --v22-mint-soft: #D8F3E5;
+    --v22-peach: #F29F74;
+    --v22-peach-soft: #FDE4D3;
   }
 
   * {
-    border-color: #e2e8f0;
+    border-color: #E5EAE8;
   }
 
   html {
@@ -20,12 +23,37 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Consistent focus-visible ring across all interactive elements */
   :focus-visible {
-    outline: 2px solid #4f46e5;
+    outline: 2px solid #34A87C;
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
+}
+
+/* ─── V22 Ambient Mint & Peach Canvas ─── */
+.v22-canvas {
+  background-color: #F4F6F5;
+  background-image:
+    radial-gradient(at 8% 6%, rgba(253, 228, 211, 0.55) 0px, transparent 42%),
+    radial-gradient(at 92% 10%, rgba(216, 243, 229, 0.55) 0px, transparent 40%),
+    radial-gradient(at 78% 88%, rgba(216, 243, 229, 0.35) 0px, transparent 45%);
+}
+
+/* ─── V22 Frosted Bento Card ─── */
+.v22-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 230, 0.9);
+  border-radius: 22px;
+  box-shadow: 0 4px 20px -4px rgba(14, 40, 33, 0.05);
+}
+
+/* ─── V22 Active Mint Halo for Floating Rail ─── */
+.v22-mint-halo {
+  background: rgba(90, 200, 158, 0.22);
+  box-shadow: 0 0 18px 2px rgba(90, 200, 158, 0.35);
+  color: #8BE0BA;
 }
 
 /* ─── Custom Scrollbars ─── */
@@ -34,32 +62,27 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #F4F6F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: #CBD5D1;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #94A39E;
 }
 
-/* ─── Tabular Numerals for Metrics & Tables ─── */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* ─── Refined Surface & Motion ─── */
+/* ─── Smooth Transitions ─── */
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes slideInRight {
@@ -84,34 +107,17 @@
   to   { width: 0%; }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.2s ease-out both;
-}
-.animate-slideUp {
-  animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-slideDown {
-  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-slideInRight {
-  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-slideOutRight {
-  animation: slideOutRight 0.2s ease-in both;
-}
-.animate-scaleIn {
-  animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-shake {
-  animation: shake 0.35s ease-in-out;
-}
-.animate-progressShrink {
-  animation: progressShrink 3.5s linear forwards;
-}
+.animate-fadeIn { animation: fadeIn 0.22s ease-out both; }
+.animate-slideUp { animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slideInRight { animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slideOutRight { animation: slideOutRight 0.2s ease-in both; }
+.animate-scaleIn { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-shake { animation: shake 0.35s ease-in-out; }
+.animate-progressShrink { animation: progressShrink 3.5s linear forwards; }
 
 .btn-press {
-  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .btn-press:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }

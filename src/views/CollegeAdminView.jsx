@@ -49,30 +49,30 @@ export default function CollegeAdminView() {
 
   return (
     <div className="space-y-6">
-      {/* College Admin Header */}
-      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl px-6 py-5 border border-slate-200/90 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* College Admin Header (V22 Forest Green Anchor) */}
+      <div className="rounded-[24px] px-6 py-6 bg-[#0E2821] text-white shadow-lg shadow-[#0E2821]/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/70 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-11 h-11 rounded-2xl bg-white/10 text-[#8BE0BA] flex items-center justify-center shrink-0 mt-0.5">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white">
               {activeCollege?.name}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
-              <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">Code: {activeCollege?.code}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-100/80 mt-1.5">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[#8BE0BA] font-medium">Code: {activeCollege?.code}</span>
               <span>{activeCollege?.city}</span>
-              <span className="text-slate-300">•</span>
-              <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-medium">{activeCollege?.plan}</span>
-              <span className="text-slate-300">•</span>
-              <span>Admin: <strong className="text-slate-700 font-medium">{activeCollege?.adminName || 'College Administrator'}</strong></span>
+              <span className="text-white/30">•</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#34A87C]/25 text-[#8BE0BA] font-medium">{activeCollege?.plan}</span>
+              <span className="text-white/30">•</span>
+              <span>Admin: <strong className="text-white font-medium">{activeCollege?.adminName || 'College Administrator'}</strong></span>
             </div>
           </div>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsAddFacultyModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm shadow-indigo-600/15 transition-colors btn-press"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F29F74] hover:bg-[#E58D4E] text-[#0E2821] font-bold text-xs shadow-md transition-colors btn-press"
           >
             <Plus className="w-4 h-4" />
             Add Faculty Member

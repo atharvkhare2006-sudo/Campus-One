@@ -107,28 +107,28 @@ export default function ParentView() {
 
   return (
     <div className="space-y-6">
-      {/* Parent Header */}
-      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Parent Header (V22 Forest Green Anchor) */}
+      <div className="rounded-[24px] bg-[#0E2821] text-white px-6 py-6 shadow-lg shadow-[#0E2821]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-11 h-11 rounded-2xl bg-white/10 text-[#F29F74] flex items-center justify-center shrink-0 mt-0.5">
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white">
               {guardianName}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
-              <span>Ward: <strong className="text-slate-800 font-medium">{wardData.name}</strong></span>
-              <span className="text-slate-300">•</span>
-              <span className="font-mono font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">{wardData.rollNo}</span>
-              <span className="text-slate-300">•</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-100/80 mt-1.5">
+              <span>Ward: <strong className="text-white font-medium">{wardData.name}</strong></span>
+              <span className="text-white/30">•</span>
+              <span className="font-mono font-semibold text-[#8BE0BA] bg-white/10 px-2 py-0.5 rounded-full">{wardData.rollNo}</span>
+              <span className="text-white/30">•</span>
               <span>{wardData.course} (Sem {wardData.semester})</span>
             </div>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80 self-start lg:self-auto">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-white/10 rounded-2xl border border-white/10 self-start lg:self-auto">
           {[
             { id: 'overview', label: 'Overview' },
             { id: 'attendance', label: 'Live Attendance' },
@@ -141,10 +141,10 @@ export default function ParentView() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#F29F74] text-[#0E2821] shadow-xs'
+                  : 'text-emerald-100/80 hover:text-white'
               }`}
             >
               {tab.label}

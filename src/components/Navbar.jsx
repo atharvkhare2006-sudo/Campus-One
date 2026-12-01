@@ -68,20 +68,20 @@ export default function Navbar() {
   const activeSession = authenticatedSessions ? authenticatedSessions[currentRole] : null;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <header className="sticky top-0 z-30 bg-[#F4F6F5]/85 backdrop-blur-md border-b border-slate-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 ring-1 ring-inset ring-white/20 shadow-sm shadow-indigo-600/20 flex items-center justify-center text-white shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#0E2821] text-[#8BE0BA] flex items-center justify-center shadow-sm shrink-0">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div className="shrink-0">
               <div className="flex items-center gap-1.5 whitespace-nowrap">
-                <span className="text-lg font-bold tracking-tight text-slate-900">
+                <span className="text-lg font-bold tracking-tight text-[#0E2821]">
                   Campus One
                 </span>
-                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 uppercase tracking-wide">
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#D8F3E5] text-[#0E2821] uppercase tracking-wide">
                   OS
                 </span>
               </div>
@@ -94,8 +94,8 @@ export default function Navbar() {
           {/* Right Action Items */}
           <div className="flex items-center gap-2.5">
             {/* Live API Status Indicator */}
-            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50/80 text-emerald-700 border border-emerald-200/80 text-[11px] font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D8F3E5]/80 text-[#0E2821] border border-[#34A87C]/25 text-[11px] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34A87C]"></span>
               <span>API Online</span>
             </div>
 

@@ -40,65 +40,65 @@ export default function FacultyView() {
 
   return (
     <div className="space-y-6">
-      {/* Faculty Header */}
-      <div className="bg-gradient-to-b from-slate-50/80 to-white rounded-2xl border border-slate-200/90 px-6 py-5 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Faculty Header (V22 Forest Green Anchor) */}
+      <div className="rounded-[24px] bg-[#0E2821] text-white px-6 py-6 shadow-lg shadow-[#0E2821]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
           {activeFaculty?.photoUrl ? (
             <img
               src={activeFaculty.photoUrl}
               alt={activeFaculty.name}
-              className="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0 mt-0.5"
+              className="w-12 h-12 rounded-2xl object-cover border-2 border-[#8BE0BA]/50 shrink-0 mt-0.5"
             />
           ) : (
-            <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/70 text-purple-600 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-11 h-11 rounded-2xl bg-white/10 text-[#8BE0BA] flex items-center justify-center shrink-0 mt-0.5">
               <BookOpen className="w-5 h-5" />
             </div>
           )}
           <div>
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white">
               Welcome, {activeFaculty?.name || 'Faculty Member'}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-100/80 mt-1.5">
               <span>{activeFaculty?.designation || 'Faculty Member'}</span>
-              <span className="text-slate-300">•</span>
+              <span className="text-white/30">•</span>
               <span>Dept. of {activeFaculty?.department || 'Computer Applications'}</span>
-              <span className="text-slate-300">•</span>
-              <span className="font-mono font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">{activeFaculty?.loginId || 'FAC-BCA-101'}</span>
+              <span className="text-white/30">•</span>
+              <span className="font-mono font-semibold text-[#8BE0BA] bg-white/10 px-2 py-0.5 rounded-full">{activeFaculty?.loginId || 'FAC-BCA-101'}</span>
             </div>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setIsAttendanceOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 font-semibold text-white shadow-sm shadow-indigo-600/15 transition-colors text-xs btn-press"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F29F74] hover:bg-[#E58D4E] font-bold text-[#0E2821] shadow-sm transition-colors text-xs btn-press"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             Take Attendance
           </button>
           <button
             onClick={() => setIsAddStudentOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 font-medium text-white transition-colors text-xs btn-press"
           >
             <UserPlus className="w-3.5 h-3.5" />
             Enroll Student
           </button>
           <button
             onClick={() => setIsExamPaperOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#34A87C]/25 hover:bg-[#34A87C]/40 border border-[#8BE0BA]/30 font-medium text-[#8BE0BA] transition-colors text-xs btn-press"
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+            <Sparkles className="w-3.5 h-3.5" />
             Exam Paper Architect
           </button>
           <button
             onClick={() => setIsUploadOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 font-medium text-white transition-colors text-xs btn-press"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload Material
           </button>
           <button
             onClick={() => setIsEventOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 font-medium text-slate-700 transition-colors text-xs btn-press"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 font-medium text-white transition-colors text-xs btn-press"
           >
             <Calendar className="w-3.5 h-3.5" />
             Host Event
