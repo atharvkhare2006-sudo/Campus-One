@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import ViewNoteModal from '../components/modals/ViewNoteModal';
 import StudentVivaSimulator from '../components/StudentVivaSimulator';
+import StudentAnalyticsPanel from '../components/StudentAnalyticsPanel';
 import PaymentGatewayModal from '../components/modals/PaymentGatewayModal';
 
 export default function StudentView() {
@@ -363,9 +364,17 @@ startxref
         </div>
       )}
 
-      {/* TAB 2: IN-CLASS ATTENDANCE VERIFICATION */}
+      {/* TAB 2: IN-CLASS ATTENDANCE VERIFICATION & ANALYTICS */}
       {activeTab === 'attendance' && (
         <div className="space-y-6">
+          {/* Planly-Inspired Student Analytics UI & Animations */}
+          <StudentAnalyticsPanel
+            wardData={wardData}
+            notes={notes}
+            events={events}
+            activeStudent={activeStudent}
+          />
+
           {/* Smart Classroom Check-in Form */}
           <div className="bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-6 md:p-8 text-white shadow-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
