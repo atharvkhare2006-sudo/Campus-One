@@ -5,6 +5,7 @@ import RoleSwitcher from './components/RoleSwitcher';
 import RoleGatekeeper from './components/RoleGatekeeper';
 import Toast from './components/Toast';
 import AICampusBot from './components/AICampusBot';
+import LoginLandingPage from './components/LoginLandingPage';
 import SuperAdminView from './views/SuperAdminView';
 import CollegeAdminView from './views/CollegeAdminView';
 import FacultyView from './views/FacultyView';
@@ -12,7 +13,16 @@ import StudentView from './views/StudentView';
 import ParentView from './views/ParentView';
 
 function DashboardContent() {
-  const { currentRole } = useApp();
+  const { currentRole, isLoggedIn } = useApp();
+
+  if (!isLoggedIn) {
+    return (
+      <>
+        <LoginLandingPage />
+        <Toast />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen v22-canvas flex flex-col lg:flex-row">

@@ -66,6 +66,56 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+/* ─── Glassy Login V3 — 45° Chamfered Liquid Card & Entrance Ripple ─── */
+.chamfer-glass-card {
+  clip-path: polygon(
+    28px 0%,
+    100% 0%,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    0% 100%,
+    0% 28px
+  );
+  background: linear-gradient(145deg, rgba(14, 40, 33, 0.86) 0%, rgba(10, 31, 25, 0.92) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    0 24px 60px -12px rgba(7, 22, 18, 0.65),
+    inset 0 1px 0 rgba(139, 224, 186, 0.25);
+}
+
+@keyframes loginEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes radialRipple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.animate-loginEntrance {
+  animation: loginEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-radialRipple {
+  animation: radialRipple 0.65s ease-out forwards;
+}
+
 /* ─── Custom Scrollbars ─── */
 ::-webkit-scrollbar {
   width: 6px;

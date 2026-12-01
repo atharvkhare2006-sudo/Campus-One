@@ -95,6 +95,10 @@ export function AppProvider({ children }) {
     return saved ? JSON.parse(saved) : initialFeeStructures;
   });
 
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    return localStorage.getItem('campus_one_logged_in') === 'true';
+  });
+
   // Strict Institutional Session Gatekeeper
   const [authenticatedSessions, setAuthenticatedSessions] = useState(() => {
     const saved = localStorage.getItem('campus_one_sessions');
@@ -127,6 +131,10 @@ export function AppProvider({ children }) {
   const toastTimerRef = useRef(null);
   const loginAttemptsRef = useRef({ count: 0, lockedUntil: 0 });
   const inactivityTimerRef = useRef(null);
+
+  useEffect(() => {
+    localStorage.setItem('campus_one_logged_in', isLoggedIn ? 'true' : 'false');
+  }, [isLoggedIn]);
 
   // Sync to local storage
   useEffect(() => {
@@ -328,7 +336,13 @@ export function AppProvider({ children }) {
   // Logout / Lock a role portal
   const logoutRole = (role) => {
     setAuthenticatedSessions(prev => ({ ...prev, [role]: null }));
-    showToast(`Locked ${role.replace('_', ' ')} portal. Login credentials required.`, 'info');
+    setIsLoggedIn(false);
+    showToast(`Signed out of ${role.replace('_', ' ')} portal.`, 'info');
+  };
+
+  const signOutToLogin = () => {
+    setIsLoggedIn(false);
+    showToast('Returned to Campus One Login Page.', 'info');
   };
 
   // Gatekeeper Role Switcher: If not authenticated, open login pop-up modal immediately!
@@ -456,6 +470,7 @@ export function AppProvider({ children }) {
 
     const recordSuccess = () => {
       loginAttemptsRef.current = { count: 0, lockedUntil: 0 };
+      setIsLoggedIn(true);
     };
 
     // 1. College Admin Login
@@ -778,6 +793,8 @@ export function AppProvider({ children }) {
         dismissToast,
         sanitizeInput,
         // Authentication & Session Gatekeeper
+        isLoggedIn,
+        signOutToLogin,
         authenticatedSessions,
         loginModalConfig,
         openLoginModal,
