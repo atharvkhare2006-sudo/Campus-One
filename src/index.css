@@ -49,23 +49,21 @@
   box-shadow: 0 4px 20px -4px rgba(14, 40, 33, 0.05);
 }
 
-/* ─── V22 Active Mint Halo & Neon Wave for Floating Rail ─── */
-.v22-mint-halo {
-  background: rgba(62, 232, 216, 0.18);
-  box-shadow: 0 0 18px 2px rgba(62, 232, 216, 0.4), inset 0 0 10px rgba(139, 224, 186, 0.25);
-  color: #8BE0BA;
-}
-
-.v22-neon-rail {
-  border: 1.5px solid rgba(62, 232, 216, 0.45);
+/* ─── V22 + Menu 6 Floating Button Circular Orb ─── */
+.v22-floating-orb {
+  background: linear-gradient(135deg, #3ee8d8 0%, #34A87C 100%);
+  color: #0E2821;
   box-shadow:
-    0 12px 32px -6px rgba(14, 40, 33, 0.35),
-    0 0 22px -4px rgba(62, 232, 216, 0.28),
-    inset 0 0 18px rgba(62, 232, 216, 0.08);
+    0 0 22px 4px rgba(62, 232, 216, 0.55),
+    0 8px 18px -4px rgba(14, 40, 33, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
-.v22-neon-wave-glow {
-  filter: drop-shadow(0 0 6px rgba(62, 232, 216, 0.85));
+.v22-glass-rail {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 14px 34px -8px rgba(14, 40, 33, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* ─── Custom Scrollbars ─── */
